@@ -1,4 +1,9 @@
 ## Changes to data management
+### Getting a Partition
+new Partition(int) -> DataStore.getPartition("stringIdentifier")
+If the partition does not exist, it will be created and returned.
+If it exists, it will be returned.
+It is not longer necessary to pass around partitions if you don't want to.
 
 ## Changes to rule syntax
 
