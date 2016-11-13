@@ -12,7 +12,7 @@ First, add `psl-core` (and any other subprojects) as dependencies to your `pom.x
     <dependency>
         <groupId>edu.umd.cs</groupId>
         <artifactId>psl-core</artifactId>
-        <version>1.2.1</version>
+        <version>2.0.0</version>
     </dependency>
     ...
 </dependencies>
