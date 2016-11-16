@@ -2,7 +2,7 @@
 - [[Basic-(TODO) | Basic-(TODO)]]
    - [[Running-a-program | Running-a-program]]
    - [[Examples | Examples]]
-   - [[Introduction-to-probabilistic-soft-logic-[DEPRECATED] | Introduction-to-probabilistic-soft-logic-[DEPRECATED]]]
+   - [[Introduction to Probabilistic Soft Logic | Introduction to Probabilistic Soft Logic]]
    - [[Basic-Example | Basic-Example]]
    - [[Database-Creation | Database-Creation]]
    - [[Configuration | Configuration]]
