@@ -2,6 +2,6 @@
 
 [[Creating a New Working Branch]]
 
-[[Changing the Version Number]]
+[[Updating the Version Number]]
 
-[[Changing the Copyright Notice]]
+[[Updating the Copyright Notice]]
