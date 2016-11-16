@@ -1,6 +1,6 @@
 - [[Home | Home]]
 - [[Basic-(TODO) | Basic-(TODO)]]
-   - [[Environment Setup | Environment-Setup-(TODO)]]
+   - [[Environment Setup | Environment-Setup]]
       - [[Prerequisites | Prerequisites]]
       - [[Creating a New Project | Creating-a-New-Project]]
       - [[Using Git | Using-Git]]
