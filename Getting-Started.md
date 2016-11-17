@@ -1,3 +1,6 @@
+This is a starting point for new PSL users.
+The following page should get you up and running.
+
 - [[Running-a-program | Running-a-program]]
 - [[Using the CLI | Using the CLI]]
 - [[Using the Groovy Interface | Using the Groovy Interface]]
