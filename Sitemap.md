@@ -18,7 +18,7 @@
    - [[Getting-started-[DEPRECATED] | Getting-started-[DEPRECATED]]]
       - [[Getting-Started-with-CLI | Getting-Started-with-CLI]]
       - [[Getting-Started-with-Groovy | Getting-Started-with-Groovy]]
-- [[Advanced | Advanced]]
+- [[Advanced Topics | Advanced Topics]]
    - [[Constraints | Constraints]]
    - [[External Functions | External Functions]]
       - [[Builtin Similarity Functions | Builtin Similarity Functions]]
