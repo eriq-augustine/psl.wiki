@@ -15,7 +15,7 @@
          - [[Database-Creation | Database-Creation]]
          - [[Weight-Learning | Weight-Learning]]
          - [[Logging | Logging]]
-   - [[Configuration | Configuration]]
+      - [[Configuration | Configuration]]
    - [[Examples | Examples]]
       - [[Basic-Example | Basic-Example]]
 - [[Advanced Topics | Advanced Topics]]
