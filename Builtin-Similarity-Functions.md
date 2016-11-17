@@ -1,4 +1,4 @@
-PSL comes with several builtin similarity functions. If you have a need not captured by these functions, then you can also create [[customized similarity functions|Functions]].
+PSL comes with several builtin similarity functions. If you have a need not captured by these functions, then you can also create [[customized similarity functions|External Functions]].
 
 ## Text Similarity
 
