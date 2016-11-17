@@ -1,5 +1,5 @@
 - [[Home | Home]]
-- [[Core | Basic]]
+- [[Core Topics | Core Topics]]
    - [[Environment Setup | Environment-Setup]]
       - [[Prerequisites | Prerequisites]]
       - [[Creating a New Project | Creating-a-New-Project]]
