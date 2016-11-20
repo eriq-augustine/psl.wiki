@@ -1,21 +1,17 @@
 ### Setup
-PSL requires that you have [[Java installed| Install Java]]. To use the Groovy interface it is also required that you [[install maven| Install Maven]].
+Ensure that you have the [[prerequisites | Prerequisites]] installed.
 
-### Looking at a basic example
-- [[Installing examples]]
-- [[Basic example]]
+### Examples
+Looking at the [[examples | Examples]] is a great way to get familiar with the Groovy interface.
+We also have an [[in depth walkthrough | Example Walkthrough]] of one of our examples.
 
-### Creating a new Groovy project
-- [[Creating a new project]]
+### Project Setup
+After you have looked at the examples, you should [[set up a new PSL project | Creating a New Project]].
+You can [[run a PSL Groovy program | Running a Program]] in the same way that you run an example program.
 
-### Groovy Syntax
-- [[PSL Groovy syntax]]
-
-### Running a Groovy PSL program
-- [[Running a program]]
-
-### [[Advanced Topics]]
-
-### Additional examples
-- [[Ontology alignment example]]
-- [[External functions example]]
+### Groovy Specifics
+Here are some more detailed topics that you may need:
+- [[Rule-Specification-in-Groovy | Rule-Specification-in-Groovy]]
+- [[Database-Creation | Database-Creation]]
+- [[Weight-Learning | Weight-Learning]]
+- [[Logging | Logging]]
