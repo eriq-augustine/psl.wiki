@@ -17,6 +17,3 @@ Weight Learning Applications include:
 - `L1MaxMargin`
 - `MaxLikelihoodMPE`
 - `MaxPseudoLikelihood`
-
-To see the weight learning code look [[here | https://github.com/linqs/psl/tree/develop/psl-core/src/main/java/edu/umd/cs/psl/application/learning/weight]]. 
-
