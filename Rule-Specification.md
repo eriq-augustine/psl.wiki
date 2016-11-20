@@ -52,3 +52,5 @@ Cardinality
 ## Weights
 
 ## Squaring
+
+## Not Equals
