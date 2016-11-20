@@ -1,15 +1,19 @@
+PSL provides a Command Line Interface.
+The CLI is the easiest interface to PSL and handles most situations where you do not need additional customization.
+
 ## Setup
 
-PSL requires that you have [[Java installed | Install Java ]]. 
+PSL requires that you have [[Java installed | Prerequisites#java-7-or-8-jdk ]]. 
 
 The PSL jar file `psl-cli-2.0-SNAPSHOT.jar` already contains all required PSL libraries that you need to be able to run your PSL programs. You can find a current snapshot of this `.jar` file from our [resources directory](http://linqs.cs.umd.edu/resources/psl-cli-2.0-SNAPSHOT.jar) until we finalize our v2.0 release.
+
 ## Running your first program
 Let's first download the files for our example program, run it and see what it does! 
 
 In this program, we'll use information about known locations of some people and friendship networks between people to collectively infer where some other people live. This form of inference is called collective classification. We'll first run the program and see the output. We will be working from the command line so open up your shell or terminal.
 
 ### Download the simple example
-You can download the files needed for our simple first example program from [Simple CLI Example Files](http://linqs.cs.umd.edu/resources/psl-cli-example.zip)
+Download and extract the [Simple CLI Example Files](http://linqs.cs.umd.edu/resources/psl-cli-example.zip)
 This will a create a new `PSLCLIFirstExample` directory in your current directory.
 
 ### Run your first PSL program
@@ -110,8 +114,6 @@ To create a PSL model, you should define a set of weighted logical rules in a `.
 
 The first part of the rule, `w`, is an integer value that specifies the weight of the rule. In this example, `P`, `Q` and `R` are predicates. Logical rules consist of the rule "body" and rule "head." The body of the rule appears before the `->` which denotes logical implication. The body can have one or more predicates conjuncted together with the `&` that denotes logical conjunctions. The head of the rule should be a single predicate. The predicates that appear in the body and head can be any combination of open and closed predicate types.
 
-To see more examples of logically templated models in the command line interface, see the [[Command Line Interface Examples | CLI Examples ]]. For best practices, tips and tricks to design good, semantically meaningful models, see our [[Modeling Tips and Tricks | Modeling Tips and Tricks]]. 
-
 ## Organizing your Data 
 In a `.data` file, you should first define your `predicates:` as shown in the above example. Use the `open` and `closed` keywords to characterize each predicate. 
 
@@ -139,14 +141,3 @@ With the inferred values, some downstream tasks that you can perform are:
 - if you have a gold standard set of labels, you can evaluate your model by computing standard metrics like accuracy, AUC, F1, etc.
 - you may want to use the predicted outputs of PSL as inputs for another model.
 - you may want to visualize the predicted values and use the outputs of PSL as inputs to a data visualization program.
-
-## Learning Rule Weights
-We see above that in our example, we explicitly stated the weights for each rule. Think of these weights as dictating the relative importance of each rule, just as the weights of logistic regression or SVM features. Instead of explicitly giving the weights, we can also learn the weights from training labels.
-
-To perform weight learning instead of inference, use the command:
-
-`java -jar psl-cli-2.0-SNAPSHOT.jar -learn -model [name of model file].psl -data [name of data file].data`
-
-Running the weight learning command outputs a `.psl` model file with the learned weights and logical rules. You can use this produced model file for running inference with the learned model.
-
-PSL provides gradient-descent based weight learning algorithms that treat the files specified in the `truth:` section of your `.data` file as the training labels. 
