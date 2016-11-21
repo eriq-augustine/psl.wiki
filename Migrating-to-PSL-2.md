@@ -13,9 +13,9 @@ It is not longer necessary to pass around partitions if you don't want to.
 ## Changes to Java class names
 
 ### Renames/Moves
- - edu.umd.cs.psl.model.argument.Variable -> edu.umd.cs.psl.model.term.Variable
- - edu.umd.cs.psl.model.argument.ArgumentType -> edu.umd.cs.psl.model.term.ConstantType
- - edu.umd.cs.psl.model.argument.GroundTerm -> edu.umd.cs.psl.model.term.Constant
+ - edu.umd.cs.psl.model.argument.Variable -> org.linqs.psl.model.term.Variable
+ - edu.umd.cs.psl.model.argument.ArgumentType -> org.linqs.psl.model.term.ConstantType
+ - edu.umd.cs.psl.model.argument.GroundTerm -> org.linqs.psl.model.term.Constant
 
 ### Removals
  - edu.umd.cs.psl.model.argument

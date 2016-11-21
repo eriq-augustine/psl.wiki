@@ -10,7 +10,7 @@ First, add `psl-core` (and any other subprojects) as dependencies to your `pom.x
 <dependencies>
     ...
     <dependency>
-        <groupId>edu.umd.cs</groupId>
+        <groupId>org.linqs</groupId>
         <artifactId>psl-core</artifactId>
         <version>2.0.0</version>
     </dependency>

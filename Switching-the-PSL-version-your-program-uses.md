@@ -4,7 +4,7 @@ To change the [[version|Change Log]] of PSL your project uses, edit your project
 <dependencies>
     ...
     <dependency>
-        <groupId>edu.umd.cs</groupId>
+        <groupId>org.linqs</groupId>
         <artifactId>psl-groovy</artifactId>
         <version>1.2.1</version>
     </dependency>
