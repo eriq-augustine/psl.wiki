@@ -1,8 +1,9 @@
 Many components of the PSL software have modifiable parameters and options, called properties. Every property has a key, which is a string that should uniquely identify it. 
 These keys are organized into a namespace hierarchy, with each level separated by dots, e.g. `<namespace>.<option>`.
+
 Each PSL class can specify a namespace for the options used by the class and its subclasses. For example, the `edu.umd.cs.psl.application.learning.weight.maxlikelihood.VotedPerceptron` weight learning class specifies the namespace `votedperceptron`. Setting the configuration option `votedperceptron.stepsize` allows you to control the size of the gradient descent update step in the VotedPerceptron weight learning class.
 
-Every property has a type and a default value, which is the value the object will use unless a user overrides it. Every class with properties documents them by declaring their keys as public static final Strings, with Javadoc describing the corresponding property's type and semantics. Another public static final member declares the default value for that property.
+Every property has a type and a default value, which is the value the object will use unless a user overrides it. Every class with properties documents them by declaring their keys as public static final Strings, with Javadoc comments describing the corresponding property's type and semantics. Another public static final member declares the default value for that property.
 
 ### Bundles
 
@@ -15,7 +16,7 @@ stepsize = cb.getProperty('votedperceptron.stepsize', 100);
 PSL components also pass their bundles to components that they create, so a user can group their property values into a single bundle, pass it into a component with which they interact, and the values will be used by the entire stack of components. Any properties that don't belong to a particular component will be ignored by that component.
 
 ### The psl.properties file
-PSL projects can specify different configuration bundles in a file named `psl.properties` on the classpath. The standard location for this file is `<project root>/src/main/resources/psl.properties`. Each key-value pair should be specified on its own line with a `<bundle>.<key> = <value>` format. The following example sets options for the `example` and `test` bundles.
+PSL projects can specify different configuration bundles in a file named `psl.properties` on the classpath. The standard location for this file is `<project root>/src/main/resources/psl.properties`. Each key-value pair should be specified on its own line with a `<bundle>.<namespace>.<option> = <value>` format. The following example sets options for the `example` and `test` bundles.
 
 ```properties
 # This is an example properties file for PSL.
@@ -41,6 +42,8 @@ test.em.iterations = 1000
 # This property specifies the tolerance to check for convergence for Hard-EM
 test.em.tolerance = 1e-5
 
+# This property specifies the number of iterations of voted perceptron updates
+test.votedperceptron.numsteps = 1000
 ```
 
 ### The ConfigManager object
