@@ -1,3 +1,5 @@
+See the [[Configuration Options | Configuration Options]] page for all options that PSL uses.
+
 Many components of the PSL software have modifiable parameters and options, called properties. Every property has a key, which is a string that should uniquely identify it. 
 These keys are organized into a namespace hierarchy, with each level separated by dots, e.g. `<namespace>.<option>`.
 
