@@ -16,6 +16,7 @@
          - [[Weight Learning | Weight Learning]]
          - [[Logging | Logging]]
       - [[Configuration | Configuration]]
+         - [[Configuration Options | Configuration Options]]
    - [[Examples | Examples]]
       - [[Example Walkthrough | Example Walkthrough]]
 - [[Advanced Topics | Advanced Topics]]
