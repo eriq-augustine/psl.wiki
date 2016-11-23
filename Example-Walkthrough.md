@@ -1,296 +1,154 @@
-After ensuring that the [[prerequisites]] and [[examples|installing examples]] are installed, change to the directory containing the project of examples. Inside this project you will find the ```BasicExample.groovy``` example.  First, navigate to the parent directory of the `BasicExample.groovy` example:  
+This page will walk you through the Groovy version of the **Easy Link Prediction** example.
 
-````
->> cd psl-example/src/main/java/org/linqs/example  
-````     
-  
-Here, you will find `BasicExample.groovy`.  This file provides an example of using the Groovy PSL syntax for defining predicates and rules, loading predicate data, running basic inferences, and learning rule weights. 
+## Setup
 
-# Model: Creation and Configuration
-
-The first portion of a PSL program creates a model and defines configuration parameters for that model.
-
-We create a ConfigBundle which loads properties from the file: ```/src/main/resources/psl.properties```
-
+First, ensure that your system meets the [[prerequisites | Prerequisites]].
+Then clone the `psl-examples` repository:
 ```
-ConfigManager cm = ConfigManager.getManager()
-ConfigBundle config = cm.getBundle("basic-example")
+git clone https://bitbucket.org/linqs/psl-examples.git
 ```
 
-Now, we create a ```DataStore``` to enable database functionality for our PSL program, and provide the specified configuration parameters.
+## Running
 
+Then move into the root directory for the easy link prediction example:
 ```
-def defaultPath = System.getProperty("java.io.tmpdir")
-String dbpath = config.getString("dbpath", defaultPath + File.separator + "basic-example")
-DataStore data = new RDBMSDataStore(new H2DatabaseDriver(Type.Disk, dbpath, true), config)
-```
-
-Finally, with our ```DataStore``` created, we can create a PSL model:
-
-```
-PSLModel m = new PSLModel(this, data)
+cd psl-examples/link_prediction/easy/groovy
 ```
 
-# Model: Predicates, Functions, Rules, and Constraints
-
- 'BasicExample.groovy' defines 4 simple predicates:
-### Predicates
-- **Network**
+Each example comes with a `run.sh` script to quickly compile and run the example.
+To compile and run the example:
 ```
-m.add predicate: "Network", types: [ArgumentType.UniqueID, ArgumentType.UniqueID]
+./run.sh
 ```
 
-- **Name**
-
+To see the output of the example, check the `output/default/knows_infer.txt` file:
 ```
-m.add predicate: "Name", types: [ArgumentType.UniqueID, ArgumentType.String]
-```
-- **Knows**
-
-```
-m.add predicate: "Knows", types: [ArgumentType.UniqueID, ArgumentType.UniqueID]
-```
-- **SamePerson**
-
-```
-m.add predicate: "SamePerson", types: [ArgumentType.UniqueID, ArgumentType.UniqueID]
+cat output/default/knows_infer.txt
 ```
 
-See [[defining predicate types]] for more information on defining predicate types.   
-
-
-### Functions
-
-In addition, ``BasicExample.groovy`` defines the function:
-- **SameName**
-
+You should see some output like:
 ```
-m.add function: "SameName" , implementation: new LevenshteinSimilarity()
+--- Atoms: 
+KNOWS(Steve, Ben) Truth=[0.64]
+KNOWS(Alex, Dhanya) Truth=[0.36]
+< ... 48 rows omitted for brevity ...>
+KNOWS(Dhanya, Ben) Truth=[0.55]
+KNOWS(Alex, Sabina) Truth=[0.44]
+# Atoms: 52
 ```
+The exact order of the output may change and some rows were left out for brevity.
 
-See [[defining functions]] for more information on defining functions. For the purposes of our example, **SameName** is a function that maps a pair of entities to 1 if their names are identical and 0 otherwise. 
+Now that we have the example running, lets take a look inside the only source file for the example:
+`src/main/java/edu/ucsc/linqs/psl/example/easylp/EasyLP.groovy`.
 
-Next, we define ground terms (constants) to refer to two distinct social networks:
+## Configuration
 
-```
-GroundTerm snA = data.getUniqueID(1)
-GroundTerm snB = data.getUniqueID(2)
-```
+One of the first things you may notice in this file is a private classes that holds configuration data.
+In addition to ConfigBundles, it is sometimes also useful to create configuration classes that you can pass quickly change and run different experiments with.
+This is not required, but you may find it useful.
 
-In addition to the above predicates and function, we also define the following rules which are written both with pseudo code and their corresponding PSL syntax below.  For information on writing rules using PSL's syntax please see [[writing rules]].      
-### Rules
-- **IF** ( ```Network(A, snA)``` **AND** ```Network(B, snB)``` **AND** ```Name(A,X)``` **AND** ```Name(B,Y)``` **AND** ```SameName(X,Y)``` ) **THEN** ```SamePerson(A,B)```
-
-```
-m.add rule : ( Network(A, snA) & Network(B, snB) & Name(A,X) & Name(B,Y)
-	& SameName(X,Y) ) >> SamePerson(A,B),  weight : 5
+In the `populateConfigBundle()` method you can see the ConfigBundle actually getting created:
+```groovy
+ConfigBundle cb = ConfigManager.getManager().getBundle("easylp");
 ```
 
-Similarly, another rule we might define utilizes the knowledge of the SamePerson and Knows predicates to infer other values of the SamePerson predicate:
-
-- **IF** ( ```Network(A, snA)``` **AND** ```Network(B, snB)``` **AND** ```SamePerson(A,B)``` **AND** ```Knows(A, Friend1)``` **AND** ```Knows(B, Friend2)``` ) **THEN** ```SamePerson(Friend1, Friend2)```
-```
-m.add rule : ( Network(A, snA) & Network(B, snB) & SamePerson(A,B) & Knows(A, Friend1)
-	& Knows(B, Friend2) ) >> SamePerson(Friend1, Friend2) , weight : 3.2
-```
-
-For more information on defining rules see [[defining rules]].
-
-### Constraints
-
-After we define our rules, we then define constraints for our model. 
-
-```
-m.add PredicateConstraint.PartialFunctional, on : SamePerson
-m.add PredicateConstraint.PartialInverseFunctional, on : SamePerson
-m.add PredicateConstraint.Symmetric, on : SamePerson
-```
-In this case, we restrict that each person can be aligned to at most one other person in the other social network. To do so, we define two partial functional constraints where the latter is on the inverse. We also say that samePerson must be symmetric, i.e., ```samePerson(p1, p2) == samePerson(p2, p1)```.
-
-Finally, we can also define a prior, which incorporates our assumption about predicate values into the model. For example, the prior,
-
-```
-m.add rule: ~SamePerson(A,B), weight: 1
+## Defining Predicates
+The `definePredicates()` method defines the three predicates for our example:
+```groovy
+model.add predicate: "Lived", types: [ConstantType.UniqueID, ConstantType.UniqueID];
+model.add predicate: "Likes", types: [ConstantType.UniqueID, ConstantType.UniqueID];
+model.add predicate: "Knows", types: [ConstantType.UniqueID, ConstantType.UniqueID];
 ```
 
-suggests that the model should assume that two people are not generally the same person. 
+Each predicate here takes two unique identifiers as arguments.
+- **Lived** indicates that a person has lived in a specific location. For example: Lived(Sammy, SantaCruz) would indicate that Sammy has lived in Santa Cruz.
+- **Likes** indicates the extent to which a person likes something. For example: Likes(Sammy, Hiking) would indicate the extent that Sammy likes hiking.
+- **Knows** indicates that a person knows some other person. For example: Knows(Sammy, Jay) would indicate that Sammy and Jay know each other.
 
-# Model: Data Loading
+## Defining Rules
+The `defineRules()` method defines seven rules for the example.
+There are pages that cover the PSL [[rule specification | Rule Specification]] and the [[rule specification in Groovy | Rule Specification in Groovy]].
+We will discuss the following two rules:
+```groovy
+model.add(
+   rule: ( Lived(P1,L) & Lived(P2,L) & (P1-P2) ) >> Knows(P1,P2),
+   squared: config.sqPotentials,
+   weight : config.weightMap["Lived"]
+);
 
-In order to load data, we must define a partition. We define the ```evidencePartition``` to store all of our knowledge about our predicates into the database.
-
-```
-def evidencePartition = data.getPartition("evidencePartition");
-```
-
-We can insert data into the data by manually inserting values, or loading from file. 
-
-To manually insert data, we define an inserter for the specified partition, and insert accordingly.
-
-```
-def insert = data.getInserter(Name, evidencePartition);
-
-/* Social Network A */
-insert.insert(1, "John Braker");
-insert.insert(2, "Mr. Jack Ressing");
-insert.insert(3, "Peter Larry Smith");
-insert.insert(4, "Tim Barosso");
-insert.insert(5, "Jessica Pannillo");
-insert.insert(6, "Peter Smithsonian");
-insert.insert(7, "Miranda Parker");
-
-/* Social Network B */
-insert.insert(11, "Johny Braker");
-insert.insert(12, "Jack Ressing");
-insert.insert(13, "PL S.");
-insert.insert(14, "Tim Barosso");
-insert.insert(15, "J. Panelo");
-insert.insert(16, "Gustav Heinrich Gans");
-insert.insert(17, "Otto v. Lautern");
+model.add(
+   rule: ~Knows(P1,P2),
+   squared:config.sqPotentials,
+   weight: config.weightMap["Prior"]
+);
 ```
 
-To load data from a file, you simply call the ```InserterUtils``` class to load delimited data. Here we show how to load data for the ```Network``` and ```Knows``` predicates from delimited text files, ```sn_network.txt``` and ```sn_knows.txt```.
+The first first rule can be read as "If P1 and P2 are different people and have both lived in the same location, L, then they know each other".
+Some key points to note from this rule are:
+ - The variable `L` was reused in both `Lived` atoms and therefore must refer to the same location.
+ - `(P1 - P2)` is shorthand for P1 and P2 referring to different people (different unique ids).
 
-```
-def dir = 'data'+java.io.File.separator+'sn'+java.io.File.separator;
+The second rule is a special rule that acts as a prior.
+Notice how this rule is not an implication like all the other rules.
+Instead, this rule can be read as "By default, people do not know each other".
+Therefore, the program will start with the belief that no one knows each other and this prior belief will be overcome with evidence.
 
-insert = data.getInserter(Network, evidencePartition)
-InserterUtils.loadDelimitedData(insert, dir+"sn_network.txt");
+## Loading Data
+The `loadData()` method loads the data from the flat files in the `data` directory into the data store that PSL is working with.
+For berevity, we will only be looking at two files:
+```groovy
+Inserter inserter = ds.getInserter(Lived, obsPartition);
+InserterUtils.loadDelimitedData(inserter, Paths.get(config.dataPath, "lived_obs.txt").toString());
 
-insert = data.getInserter(Knows, evidencePartition)
-InserterUtils.loadDelimitedData(insert, dir+"sn_knows.txt");
-```
-
-
-# Model: Inference
-
-
-Now that we have set up our model and data loading, we are ready to enable inference to predict the unknown values of our predicates. 
-
-### Database Preparation
-We start by defining a second partition, ```targetPartition```, that holds the target values for which we want to predict. We then setup a database that takes in 3 arguments: 
-- readPartition -- a partition that stores your ground knowledge
-- toClose -- a set which indicates which predicates you want to close. Closing a predicate treats all of its atoms as observed and prevents prediction of those atom values
-- writePartition -- a partition that stores the knowledge you predict
-
-The syntax for this procedure is simple:
-```
-def targetPartition = data.getPartition("targetPartition");
-Database db = data.getDatabase(targetPartition, [Network, Name, Knows] as Set, evidencePartition);
-```
-In order to make predictions, however, we must specify which atoms we want to predict (i.e., we must add such atoms to our targetPartition. 
-
-For this example, we add all combinations of user pairs by considering the UniqueIDs used by our data (as assigned in the Data Loading section above). 
-```
-Set<GroundTerm> usersA = new HashSet<GroundTerm>();
-Set<GroundTerm> usersB = new HashSet<GroundTerm>();
-for (int i = 1; i < 8; i++)
-	usersA.add(data.getUniqueID(i));
-for (int i = 11; i < 18; i++)
-	usersB.add(data.getUniqueID(i));
-
-Map<Variable, Set<GroundTerm>> popMap = new HashMap<Variable, Set<GroundTerm>>();
-popMap.put(new Variable("UserA"), usersA)
-popMap.put(new Variable("UserB"), usersB)
-
-DatabasePopulator dbPop = new DatabasePopulator(db);
-dbPop.populate((SamePerson(UserA, UserB)).getFormula(), popMap);
-dbPop.populate((SamePerson(UserB, UserA)).getFormula(), popMap);
+inserter = ds.getInserter(Likes, obsPartition);
+InserterUtils.loadDelimitedDataTruth(inserter, Paths.get(config.dataPath, "likes_obs.txt").toString());
 ```
 
-### Running Inference
+Both portions load data using the `InserterUtils`.
+The primary difference between the two calls is that the second one is looking for a truth value while the first one assumes that 1 is the truth value.
 
-Now that our database is prepared, we can run inference simply with the following call:
+If we look in the files, we see lines like:
 
+`data/lives_obs.txt`
 ```
-MPEInference inferenceApp = new MPEInference(m, db, config);
-inferenceApp.mpeInference();
-inferenceApp.close();
-```
-
-To view how our inference app performed, we print the results of our predictions by printing all atomic values of ```SamePerson``` in our database:
-
-```
-println "Inference results with hand-defined weights:"
-DecimalFormat formatter = new DecimalFormat("${symbol_pound}.${symbol_pound}${symbol_pound}");
-for (GroundAtom atom : Queries.getAllAtoms(db, SamePerson))
-	println atom.toString() + "${symbol_escape}t" + formatter.format(atom.getValue());
+Jay	Maryland
+Jay	California
 ```
 
-# Model: Weight Learning
-
-When we defined our model, we specified a predefined ```weight``` for each rule. It may be the case that we would rather learn an optimal weight for each rule. In order to do so, we must provide evidence data from which we can learn.
-
-In our example, evidence would be the 'true' alignment of our social networks, which we can load into another partition.
-
+`data/likes_obs.txt`
 ```
-Partition trueDataPartition = data.getPartition("trueDataPartition");
-insert = data.getInserter(SamePerson, trueDataPartition)
-InserterUtils.loadDelimitedDataTruth(insert, dir + "sn_align.txt");
+Jay	Machine Learning  1
+Jay	Skeeball 0.8
 ```
 
-where ```sn_align.txt``` stores delimited data with truth values (e.g., 1,11,1.0 which says that the value of the atom ```SamePerson(1,11)=1.0```). 
+In `lives_obs.txt`, there is no need to use a truth value because living somewhere is a discrete act.
+You have either lived there or you have not.
+Liking something, however, is more continuous.
+Jay may like *Machine Learning* 100%, but he only likes *Skeeball* 80%.
 
-Once we have evidence available, we can run weight learning with a few short calls. First, we open a database with our true data as the readPartition, and specify which predicates possess values that are fully observed (in this case, only ```SamePerson```). 
-```
-Database trueDataDB = data.getDatabase(trueDataPartition, [samePerson] as Set);
-```
+### Partitions
+Here we must take a moment to talk about data partitions.
+In PSL, we use **partitions** to organize data.
+A partition is nothing more than a container for data, but we use them to keep specific chunks of data together or separate.
+For example if we are running evaluation, we must be sure not use our test partition in training.
 
-Then we call weight learning as follows:
-```
-MaxLikelihoodMPE weightLearning = new MaxLikelihoodMPE(m, db, trueDataDB, config);
-weightLearning.learn();
-weightLearning.close();
-```
+PSL users typically organize their data in at least three different partitions (all of which you can see in this example):
+- **observations** (called `obsPartition` in this example): In this partition we put actual observed data. In this example, we put all the observations about who has lived where, who likes what, and who knows who in the observations partition.
+- **targets** (called `targetsPartition` in this example): In this partition we put atoms that we want to infer values for. For example if we want to if Jay and Sammy know each other, then we would put the atom `Knows(Jay, Sammy)` into the targets partition.
+- **truth** (called `truthPartition` in this example): In this partition we put our test set, data that we have actual values for but are not including in our observations for the purpose of evaluation. For example, if we know that Jay and Sammy actually do know each other, we would put `Knows(Jay, Sammy)` in the truth partition with a truth value of 1.
 
-To see how our learning method did, we can view our weights by printing the model:
+## Running Inference
+The `runInference()` method handles running inference for all the data we have loaded.
 
-```
-println "Learned model:"
-println m
-```
-
-# Model: Evaluation
-
-To test out our learned weights, we want to follow the process of data loading and populating again to load in a new example.
-
-```
-//Data Loading
-Partition evidencePartition2 = data.getPartition("evidencePartition2");
-
-insert = data.getInserter(Network, evidencePartition2)
-InserterUtils.loadDelimitedData(insert, dir+"sn2_network.txt");
-
-insert = data.getInserter(Name, evidencePartition2);
-InserterUtils.loadDelimitedData(insert, dir+"sn2_names.txt");
-
-insert = data.getInserter(Knows, evidencePartition2);
-InserterUtils.loadDelimitedData(insert, dir+"sn2_knows.txt");
-
-//Populating
-def targetPartition2 = data.getPartition("targetPartition2");
-Database db2 = data.getDatabase(targetPartition2, [Network, Name, Knows] as Set, evidencePartition2);
-
-usersA.clear();
-for (int i = 21; i < 28; i++)
-	usersA.add(data.getUniqueID(i));
-usersB.clear();
-for (int i = 31; i < 38; i++)
-	usersB.add(data.getUniqueID(i));
-
-dbPop = new DatabasePopulator(db2);
-dbPop.populate((SamePerson(UserA, UserB)).getFormula(), popMap);
-dbPop.populate((SamePerson(UserB, UserA)).getFormula(), popMap);
+```groovy
+HashSet closed = new HashSet<StandardPredicate>([Lived, Likes]);
+Database inferDB = ds.getDatabase(targetsPartition, closed, obsPartition);
+MPEInference mpe = new MPEInference(model, inferDB, config.cb);
+FullInferenceResult result = mpe.mpeInference();
+mpe.close();
+inferDB.close();
 ```
 
-And then, we run inference and print our results:
+## Output
 
-```
-inferenceApp = new MPEInference(m, db2, config);
-result = inferenceApp.mpeInference();
-inferenceApp.close();
-
-println "Inference results on second social network with learned weights:"
-for (GroundAtom atom : Queries.getAllAtoms(db2, SamePerson))
-	println atom.toString() + "${symbol_escape}t" + formatter.format(atom.getValue());
-```
+## Evaluation
