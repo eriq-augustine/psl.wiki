@@ -140,15 +140,45 @@ PSL users typically organize their data in at least three different partitions (
 ## Running Inference
 The `runInference()` method handles running inference for all the data we have loaded.
 
+Before we run inference, we have to set up a database to use for inference:
 ```groovy
 HashSet closed = new HashSet<StandardPredicate>([Lived, Likes]);
 Database inferDB = ds.getDatabase(targetsPartition, closed, obsPartition);
+```
+The `getDatabase()` method of `DataStore` is the proper way to get a database.
+This method takes a minimum of two parameters:
+- The partition that this database is allowed to write to. In inference, we will be writing the inferred truth values of atom to the target partition, so we will need to have it open for writing.
+- A set of partitions to be closed in the write partition. Even though we are writing values into the write partition, we may only have a few predicates that we actually want to infer values for. This parameter allows you to close those predicates that you do not what changed.
+Lastly, `getDatabase()` takes any number of read-only partitions that you want to include in this database.
+In our example, we want to include our observations when we run inference.
+
+Now we are ready to run inference:
+```groovy
 MPEInference mpe = new MPEInference(model, inferDB, config.cb);
 FullInferenceResult result = mpe.mpeInference();
 mpe.close();
 inferDB.close();
 ```
 
+To the `MPEInference` constructor, we supply our model, the database to infer over, and our ConfigBundle.
+The FullInferenceResult class contains details on the results of inference.
+However if you want to see the inferred values, then you need to look inside of the target partition.
+
 ## Output
+The method `writeOutput()` handles printing out the results of the inference.
+There are two key lines in this method:
+```groovy
+Database resultsDB = ds.getDatabase(targetsPartition);
+...
+Set atomSet = Queries.getAllAtoms(resultsDB, Knows);
+```
+
+The first line gets a fresh database that we can get the atoms from.
+Notice that we are passing in `targetsPartition` as a write partition, but we are actually just reading from it.
+
+The second line uses the `Queries` class to get all the `Knows` atoms from the database we just created.
 
 ## Evaluation
+Lastly, the `evalResults()` method handles seeing how well our model did.
+The `DiscretePredictionComparator` and `ContinuousPredictionComparator` classes provide basic tools to compare two partitions.
+In this example, we are comparing our target partition to our truth partition.
