@@ -9,6 +9,7 @@
          - [[Eclipse Integration | Eclipse Integration]]
          - [[Switching the PSL Version Your Program Uses | Switching-the-PSL-Version-Your-Program-Uses]]
       - [[Running a Program | Running a Program]]
+      - [[Rule Specification | Rule Specification]]
       - [[Using the CLI | Using the CLI]]
       - [[Using the Groovy Interface | Using the Groovy Interface]]
          - [[Rule Specification in Groovy | Rule Specification in Groovy]]
