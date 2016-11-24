@@ -155,14 +155,13 @@ In our example, we want to include our observations when we run inference.
 Now we are ready to run inference:
 ```groovy
 MPEInference mpe = new MPEInference(model, inferDB, config.cb);
-FullInferenceResult result = mpe.mpeInference();
+mpe.mpeInference();
 mpe.close();
 inferDB.close();
 ```
 
 To the `MPEInference` constructor, we supply our model, the database to infer over, and our ConfigBundle.
-The FullInferenceResult class contains details on the results of inference.
-However if you want to see the inferred values, then you need to look inside of the target partition.
+To see the results, then we will need to look inside of the target partition.
 
 ## Output
 The method `writeOutput()` handles printing out the results of the inference.
