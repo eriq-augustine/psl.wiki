@@ -53,9 +53,33 @@ Cardinality
 
 ## Squaring
 
-## Not Equals
+## Special Operators
+Both logical and arithmetic rules support some special operators.
 
+`== (=)` - Equals  
+Ensure that that the left and right side are equal.
+Note that this is not the same as a similarity function evaluating to 1.
+Two variables may be 100% similar, but equals will only evaluate to 1 unless they refer to the same value.
 
+`!= (~=)` - Not Equals  
+Evaluates to 1 when both side are not the same.
+This is a very common operator to use in most rules.
 
-TODO:
-- Non-Symetric Operator % (^)
+` % (^)` - Non-Symmetric  
+Ensure that the reverse (or equal) paring of the two operands is not grounded.
+For example, consider the following two rules:
+```
+SimilarNames(A, B) && (A % B) -> SamePerson(A, B)
+SimilarNames(A, B) -> SamePerson(A, B)
+```
+If A and B can both take the values "Alice" and "Bob", then the first rule would generate the following groundings:
+```
+SimilarNames("Alice", "Alice") && ("Alice" % "Alice") -> SamePerson("Alice", "Alice")
+SimilarNames("Alice", "Bob") && ("Alice" % "Bob") -> SamePerson("Alice", "Bob")
+SimilarNames("Bob", "Alice") && ("Bob" % "Alice") -> SamePerson("Bob", "Alice")
+SimilarNames("Bob", "Bob") && ("Bob" % "Bob") -> SamePerson("Bob", "Bob")
+```
+While the second rule would only one grounding:
+```
+SimilarNames("Alice", "Bob") && ("Alice" % "Bob") -> SamePerson("Alice", "Bob")
+```
