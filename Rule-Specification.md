@@ -54,3 +54,8 @@ Cardinality
 ## Squaring
 
 ## Not Equals
+
+
+
+TODO:
+- Non-Symetric Operator % (^)
