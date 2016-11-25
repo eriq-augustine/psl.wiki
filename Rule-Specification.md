@@ -35,7 +35,8 @@ The following operators are used in arithmetic rules:
 - `+`  
 - `-`  
 - `*`  
-- `/`  
+- `/`
+
 Note that each side of an arithmetic rule must be a linear combination, so `+/-` is only allowed between terms and `*//` is only allowed for coefficients.
 
 ### Relational Operator
