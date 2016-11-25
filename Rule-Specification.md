@@ -28,26 +28,51 @@ As a special case, you may specify a prior as a logical rule.
 Priors are not `implications`, but rather a direct declaration of knowledge.
 
 ## Arithmetic Rules
+Arithmetic rules are relations of two linear combinations.
 
 ### Operators
-`+`  
-`-`  
-`*`  
-`/`  
+The following operators are used in arithmetic rules:
+- `+`  
+- `-`  
+- `*`  
+- `/`  
+Note that each side of an arithmetic rule must be a linear combination, so `+/-` is only allowed between terms and `*//` is only allowed for coefficients.
 
-`+/-` only allowed between terms because it must be linear
-`*//` allowed for coefficients
-
-### Coefficients
+### Relational Operator
+The following relational operators are allowed between the two linear combinations:
+- `=`
+- `<=`
+- `>=`
 
 ### Summation
 
-### Coefficient Operators
-Cardinality
-@Min
-@Max
-
 ### Select Statements
+
+### Coefficients
+Each term in an arithmetic rule can take an optional coefficient.
+The coefficient may be any real number and can either appear before the term and act as a multiplier:
+```
+2.5 * Similar(A, B) >= 1
+```
+or, appear after the term and act as a divisor:
+```
+Similar(A, B) / 2.5 <= 1
+```
+
+### Coefficient Operators
+Special coefficients (called **Coefficient Operators**) may be used:
+
+`|A|` - Cardinality  
+A cardinality coefficient may only be used on a summation variable.
+It becomes the count of the number of terms substituted for a summation variable.
+
+`@Min[A, B]` - Max  
+Returns the maximum of `A` and `B`.
+May be used with summation variables.
+
+`@Max[A, B]` - Min  
+Returns the minimum of `A` and `B`.
+May be used with summation variables.
 
 ## Weights
 
