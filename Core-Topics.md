@@ -2,7 +2,7 @@ This page serves as a starting place for getting familiar with PSL.
 Entirely new users are reccomended to start with the [[Environment Setup | Environment-Setup]] and [[Configuration | Configuration]] sections.
 
 - [[Introduction to Probabilistic Soft Logic | Introduction to Probabilistic Soft Logic]]
-- [[Getting Started | Getting Started]]
+- Getting Started
    - [[Environment Setup | Environment-Setup]]
       - [[Prerequisites | Prerequisites]]
       - [[Creating a New Project | Creating-a-New-Project]]
