@@ -46,8 +46,19 @@ The following relational operators are allowed between the two linear combinatio
 - `>=`
 
 ### Summation
+A summation can be used when you want to aggregate over a variable.
+You turn a variable into a summation variable by prefixing it with a `+`.
+Each sum variable can only be used once per expression, but you may have multiple different summation variables.
 
 ### Select Statements
+Each summation variable can have at most one select statement.
+A select statement appears at the end of a rule and decides what values the summation variable can take.
+The select statement is a logical expression.
+If this expression evaluates to zero for a value, then that value is not used in the summation.
+Valid things that may appear in the select statement are:
+ - Constants
+ - Variables apearing in the associated arithmetic expression
+ - The single summation variable that was defined as the argument
 
 ### Coefficients
 Each term in an arithmetic rule can take an optional coefficient.
@@ -76,8 +87,42 @@ Returns the minimum of `A` and `B`.
 May be used with summation variables.
 
 ## Weights
+Every rule must be either weighted, or unweighted.
+Unweighted rules are also called constraints since they are strictly enforced.
+
+### Weighted
+Weighted rules are prefixed with the weight and a colon:
+```
+<weight>: <rule>
+```
+For example:
+```
+2.5: Nice(A) & Nice(B) (A != B) -> Friends(A, B)
+5.0: Friends(A, +B) <= 1
+10.0: Friends(A, +B) <= 1 {B: Nice(B)}
+```
+
+### Unweighted
+Unweighted rules are suffixed with the period:
+```
+<rule> .
+```
+For example:
+```
+Nice(A) & Nice(B) (A != B) -> Friends(A, B) .
+Friends(A, +B) <= 1 .
+10.0: Friends(A, +B) <= 1 . {B: Nice(B)}
+```
 
 ## Squaring
+Any weighted rule can choose to square their hinge-loss functions.
+Squaring the hinge-loss (or "squared potentials") often result in better performance.
+To square a rule, just suffix a `^2` to it:
+```
+2.5: Nice(A) & Nice(B) (A != B) -> Friends(A, B) ^2
+5.0: Friends(A, +B) <= 1 ^2
+10.0: Friends(A, +B) <= 1 ^2 {B: Nice(B)}
+```
 
 ## Special Operators
 Both logical and arithmetic rules support some special operators.
