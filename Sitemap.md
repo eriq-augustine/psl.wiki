@@ -30,7 +30,6 @@
    - [[MOSEK Add On | MOSEK Add On]]
 - [[Developing PSL | Developing PSL]]
    - [[Building PSL | Building PSL]]
-   - [[Canary Build | Canary Build]]
    - [[PSL Administration | PSL Administration]]
       - [[Updating the Copyright Notice | Updating the Copyright Notice]]
       - [[Updating the Version Number | Updating the Version Number]]
