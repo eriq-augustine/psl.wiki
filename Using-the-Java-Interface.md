@@ -30,14 +30,10 @@ Second, specify the location of the PSL Maven repository in your `pom.xml` file,
 		</releases>
 		<id>psl-releases</id>
 		<name>PSL Releases</name>
-		<url>https://scm.umiacs.umd.edu/maven/lccd/content/repositories/psl-releases/</url>
+		<url>http://maven.linqs.org/maven/repositories/psl-releases/</url>
 		<layout>default</layout>
 	</repository>
 </repositories>
 ```
 
 Maven will now make the the required PSL libraries and their dependencies available when compiling and running your project.
-
-### The PSL API
-
-### [[Advanced Topics]]
