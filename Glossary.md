@@ -18,15 +18,7 @@ Please note that this page is organized conceptually, not alphabetically.
 
 **PSL Program:** A set of rules, each of which is a template for hinge-loss potentials or hard linear constraints. When grounded over a base of ground atoms, a PSL program induces a HL-MRF conditioned on any specified observations. Implemented in [[Model.java | https://github.com/linqs/psl/blob/master/psl-core/src/main/java/org/linqs/psl/model/Model.java]].
 
-**Rule:**
-
-**Logical rule:**
-
-**Arithmetic rule:**
-
-**Unweighted rule:**
-
-**Weighted rule:**
+**Rule:** See [[Rule Specification | Rule Specification]].
 
 ## Data Management
 
@@ -39,5 +31,3 @@ Please note that this page is organized conceptually, not alphabetically.
 **Open Predicate:** A predicate whose atoms can be random variable atoms, i.e., unobserved.The only time a ground atom will be loaded as a random variable atom is when it is stored in the database's write partition and its predicate is _not_ specified as closed. Otherwise it will be loaded as an observed atom. Whether a predicate is open or closed is specific to each database.
 
 **Closed Predicate:** A predicate whose atoms are always observed atoms. The only time a ground atom will be loaded as a random variable atom is when it is stored in the database's write partition and its predicate is _not_ specified as closed. Otherwise it will be loaded as an observed atom. Whether a predicate is open or closed is specific to each database.
-
-## Machine Learning
