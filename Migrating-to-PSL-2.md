@@ -1,27 +1,30 @@
-TODO(eriq):
- - Package Changes
+## Naming Changes
 
+### Package Renames
+All packages have been renamed from `edu.umd.cs.*` to `org.linqs.*`.
 
-## Changes to data management
+### Renames/Moves
+ - `edu.umd.cs.psl.model.argument` → `org.linqs.psl.model.term`
+
+### Removals
+ - `edu.umd.cs.psl.model.argument`
+
+## Usage Changes
+
 ### Getting a Partition
 new Partition(int) -> DataStore.getPartition("stringIdentifier")
 If the partition does not exist, it will be created and returned.
 If it exists, it will be returned.
 It is not longer necessary to pass around partitions if you don't want to.
 
-## Changes to rule syntax
+### Changes to Rule Syntax
+Arithmetic rules are now supported in 2.0.
+See the [[Rule Specification | Rule Specification]] for details.
+Rules in Groovy can now be specified in additional ways. See [[Rule Specification in Groovy | Rule Specification in Groovy]].
 
-https://github.com/eriq-augustine/psl/wiki/Rule-Specification-in-Groovy
-
-## Changes to Java class names
-
-### Renames/Moves
- - edu.umd.cs.psl.model.argument.Variable -> org.linqs.psl.model.term.Variable
- - edu.umd.cs.psl.model.argument.ArgumentType -> org.linqs.psl.model.term.ConstantType
- - edu.umd.cs.psl.model.argument.GroundTerm -> org.linqs.psl.model.term.Constant
-
-### Removals
- - edu.umd.cs.psl.model.argument
+### Constraints
+Constraints are now implemented using unweighted arithmetic rules.
+See [[Constraints | Constraints]] for more details.
 
 ## Util and Experimental Breakout
 To speed up utility development and reduce bloat, some components have been removed from this primary PSL repository and brought into their own repositories.
