@@ -12,7 +12,7 @@ All packages have been renamed from `edu.umd.cs.*` to `org.linqs.*`.
 ## Usage Changes
 
 ### Getting a Partition
-new Partition(int) -> DataStore.getPartition("stringIdentifier")
+`new Partition(int)` → `DataStore.getPartition("stringIdentifier")`  
 If the partition does not exist, it will be created and returned.
 If it exists, it will be returned.
 It is not longer necessary to pass around partitions if you don't want to.
