@@ -34,6 +34,7 @@
       - [[Updating the Copyright Notice | Updating the Copyright Notice]]
       - [[Updating the Version Number | Updating the Version Number]]
       - [[Releasing a New Stable Version | Releasing a New Stable Version]]
+      - [[Updating Javadocs | Updating Javadocs]]
 - Misc
    - [[Change Log | Change Log]]
    - [[Glossary | Glossary]]
