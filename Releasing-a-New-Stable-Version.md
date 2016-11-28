@@ -1,4 +1,4 @@
-This a HOWTO on releasing a new stable PSL version. All first and second level headers are steps in the process, and should be followed sequentially. To make it easier to understand, a complete example of all steps is given in [[new release checklist]].
+This a HOWTO on releasing a new stable PSL version. All first and second level headers are steps in the process, and should be followed sequentially.
 
 # Preliminaries
 
@@ -10,8 +10,8 @@ Make sure the [[copyright notices | Updating the Copyright Notice]] are up to da
 ## Test the Code
 Remember to test the code and double check it is ready for release. To complete a release build, you will need all dependencies used by PSL even if not used by your changes, for example the [[MOSEK add-on | MOSEK-add-on]]. Make sure there are no errors or bugs.
 
-1. Install the code. (Run `mvn clean -P release` and `mvn install -P release`.)
-1. [[Install and run the examples | Installing examples]].
+1. Compile the code. (Run `mvn clean -P compile`.)
+2. Run the tests. (Run `mvn test -P release`.)
 
 ## Find the New Version Number
 Stable version numbers are of the format x.y or x.y.z, where
@@ -46,9 +46,6 @@ There are two ways the branch structure of the Git repo can change because of a 
 The Master branch should always point to the commit of the highest stable version number, where x, y, and z are treated as separate orders of magnitude.
 
 So, if the master branch points to version 1.2, then releasing 1.1.1 would not update the master branch, but releasing 1.2.1 or 1.3 would.
-
-**TODO: Update this after wiki restructuring.**
-If you are updating the master branch, update the latest stable version number listed on the [[version page | Versions]], the [[version changing page | changing versions]], the [[example installation page | Installing examples]], and the [[new project page | Creating a new project]].
 
 If you are updating the master branch, it should already be upstream of the new stable version. Substituting the working branch name for WORKING_BRANCH, simply run the following commands:
 
