@@ -28,6 +28,7 @@ See [[Constraints | Constraints]] for more details.
 
 ## Util and Experimental Breakout
 To speed up utility development and reduce bloat, some components have been removed from this primary PSL repository and brought into their own repositories.
+In these sample POM snippets all versions have been set to `CANARY`, however you may choose your coresponding release.
 
 ### PSL Utils
 https://github.com/linqs/psl-utils
