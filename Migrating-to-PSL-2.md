@@ -6,10 +6,12 @@ All packages have been renamed from `edu.umd.cs.*` to `org.linqs.*`.
 ### Renames/Moves
  - `edu.umd.cs.psl.model.argument` → `org.linqs.psl.model.term`
 
-### Removals
- - `edu.umd.cs.psl.model.argument`
-
 ## Usage Changes
+
+### Predicate Arguments
+`ArgumentType.*` → `ConstantType.*`  
+The arguments for a predicate are now defined in `org.linqs.psl.model.term.ConstantType` instead of `edu.umd.cs.psl.model.argument.ArgumentType`.
+All the same types are supported, just the containing class has been moved and renamed.
 
 ### Getting a Partition
 `new Partition(int)` → `DataStore.getPartition("stringIdentifier")`  
