@@ -67,7 +67,7 @@ The model is defined inside a text file with the format `.psl`. We describe the 
 ```
 The model is expressing the intuition that people that know one another live in the same location. 
 The integer values at the beginning of rules indicate the weight of the rule. Intuitively, this tells us the relative importance of satisfying this rule compared to the other rules.
-The `^2` at the end of the rules indicates that the hinge-loss functions based on groundings of these rules are squared, for a smoother tradeoff. For more details on hinge-loss functions and squared potentials, see the publications on our [PSL webpage](http://psl.umiacs.umd.edu). 
+The `^2` at the end of the rules indicates that the hinge-loss functions based on groundings of these rules are squared, for a smoother tradeoff. For more details on hinge-loss functions and squared potentials, see the publications on our [PSL webpage](http://psl.linqs.org). 
 
 #### Loading the Data
 Logical rules consist of predicates. The names of the predicates used in our model and possible substitutions of these predicates with actual entities from our network are defined inside the file `simple_cc.data`. Let's have a look:
