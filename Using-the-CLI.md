@@ -81,7 +81,6 @@ Let's have a look at the rules that make up our model:
 5:     Knows(P1,P2) & Knows(P2,P3) & P1!=P3 -> Knows(P1,P3) ^2
 10000: Knows(P1,P2) -> Knows(P2,P1) ^2
 5:     !Knows(P1,P2) ^2
-
 ```
 The model is expressing the intuition that people who have lived in the same location or like the same thing may know each other.
 The integer values at the beginning of rules indicate the weight of the rule.
