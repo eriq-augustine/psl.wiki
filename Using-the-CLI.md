@@ -5,7 +5,7 @@ The CLI is the easiest interface to PSL and handles most situations where you do
 
 PSL requires that you have [[Java installed | Prerequisites#java-7-or-8-jdk ]]. 
 
-The PSL jar file `psl-cli-2.0-SNAPSHOT.jar` already contains all required PSL libraries that you need to be able to run your PSL programs. You can find a current snapshot of this `.jar` file from our [resources directory](http://linqs.cs.umd.edu/resources/psl-cli-2.0-SNAPSHOT.jar) until we finalize our v2.0 release.
+The PSL jar file `psl-cli-2.0-SNAPSHOT.jar` already contains all required PSL libraries that you need to be able to run your PSL programs. You can find a current snapshot of this `.jar` file from our [resources directory](https://linqs-data.soe.ucsc.edu/maven/repositories/psl-releases/org/linqs/psl-cli/CANARY/psl-cli-CANARY.jar) until we finalize our v2.0 release.
 
 ## Running your first program
 Let's first download the files for our example program, run it and see what it does! 
