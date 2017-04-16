@@ -28,6 +28,7 @@
    - [[Running a PSL Program as a Markov Logic Program | Running a PSL program as a Markov Logic program]]
    - [[H2 Web Interface | H2 Web Interface]]
    - [[MOSEK Add On | MOSEK Add On]]
+   - [[Working With Canary | Working With Canary]]
 - [[Developing PSL | Developing PSL]]
    - [[Building PSL | Building PSL]]
    - [[PSL Administration | PSL Administration]]
