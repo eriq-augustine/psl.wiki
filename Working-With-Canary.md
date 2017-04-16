@@ -1,6 +1,6 @@
 ### What is Canary?
 The Canary is a published build of PSL that is based on the development branch.
-The name "Canary" comes from the iconic use of a [canary in a coal](https://en.wikipedia.org/wiki/Sentinel_species#Historical_examples) mine to detect toxic gas.
+The name "Canary" comes from the iconic use of a [canary in a coal mine](https://en.wikipedia.org/wiki/Sentinel_species#Historical_examples) to detect toxic gas.
 The build is somewhere near the tip of the development tree.
 It is updated whenever the PSL developers feel a significant change has been made in development.
 
