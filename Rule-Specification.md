@@ -111,7 +111,7 @@ For example:
 ```
 Nice(A) & Nice(B) (A != B) -> Friends(A, B) .
 Friends(A, +B) <= 1 .
-10.0: Friends(A, +B) <= 1 . {B: Nice(B)}
+Friends(A, +B) <= 1 . {B: Nice(B)}
 ```
 
 ## Squaring
