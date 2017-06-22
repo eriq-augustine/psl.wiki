@@ -20,7 +20,7 @@ PSL components also pass their bundles to components that they create, so a user
 ### The psl.properties file
 PSL projects can specify different configuration bundles in a file named `psl.properties` on the classpath. The standard location for this file is `<project root>/src/main/resources/psl.properties`. Each key-value pair should be specified on its own line with a `<bundle>.<namespace>.<option> = <value>` format. The following example sets options for the `example` and `test` bundles.
 
-```properties
+```ini
 # This is an example properties file for PSL.
 # 
 # Options are specified in a namespace hierarchy, with levels separated by '.'.
