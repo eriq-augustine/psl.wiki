@@ -4,6 +4,6 @@ For example, if I wanted to update the copyright from `2013-2015` to `2013-2017`
 
 ```sh
 mvn clean  # We do not want to bother updating any compiled artifacts.
-grep -Rl "2013-2015"  # Examine the results and ensure that you are only updating correct references.
+grep -R "2013-2015"  # Examine the results and ensure that you are only updating correct references.
 grep -Rl "2013-2015" | xargs sed -i 's/2013-2015/2013-2017/g'  # Do the actual replacement.
 ```
