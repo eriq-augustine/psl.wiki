@@ -9,7 +9,7 @@ To get started with PSL you can follow one of these guides:
 
 - [[Java for Application Developers | Using the Java Interface]]: If you plan on integrating PSL into your own applications, and will need direct access to the Java API, refer to this guide.
 
-PSL requires Java, so before you start make sure that you have [[Java|https://java.com/en/download/]] installed. 
+PSL requires Java, so before you start make sure that you have [[Java | Prerequisites]] installed. 
 
 Before you get started you may want to learn more about PSL. 
 
