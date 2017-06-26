@@ -10,7 +10,7 @@ Version numbers consist of the following components:
 * y = minor version
 * z = patch version
 
-Your new version number should be of the form x.y.z (for a stable version) or x.y.z-SNAPSHOT (for an unstable version). Note that the patch version is not written if it is 0. For example, version 1.1 is always written as x.y, not x.y.z, and version 1.1-SNAPSHOT is always written as x.y-SNAPSHOT, not x.y.z-SNAPSHOT. If the new version is just of the form x.y or x.y-SNAPSHOT, ignore the ".z" in the below instructions.
+Your new version number should be of the form x.y.z (for a stable version) or x.y.z-SNAPSHOT (for an unstable version).
 
 All the occurrences of a PSL version number should be kept in sync, i.e., have the same value for all occurrences in all `pom.xml` files and other resources across all modules. In addition, **only one commit in the entire Git repository should have a particular stable version number**.
 
