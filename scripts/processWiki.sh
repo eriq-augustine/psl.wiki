@@ -61,3 +61,6 @@ sed -i 's/<a href="#\(\w\+\)-\([a-z0-9_\-]\+\)">/<a href="#\1\2">/ig' "${targetF
 sed -i 's/<p class="page/<hr \/><p class="page/' "${targetFile}"
 
 sed -i 's/background: transparent url/background: #e7e7e7 url/' "${targetFile}"
+
+# Remove a broken link.
+sed -i 's/url("..\/..\/images\/modules\/pulls\/dirty-shade.png") //' "${targetFile}"
