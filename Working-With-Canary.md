@@ -9,6 +9,18 @@ The use canary, simply change your PSL version in your `pom.xml` to `CANARY`.
 There is only one official Canary build (no version numbers).
 We do not use version number on Canary, so you can always simply pull `CANARY` and be sure that you have the latest version.
 
+```xml
+<dependencies>
+    ...
+    <dependency>
+        <groupId>org.linqs</groupId>
+        <artifactId>psl-groovy</artifactId>
+        <version>CANARY</version>
+    </dependency>
+    ...
+</dependencies>
+```
+
 ### How do I upgrade my Canary?
 Since we do not use version numbers with CANARY, Maven will not fetch a new version unprompted.
 To upgrade your canary build, delete the old Canary from your Maven cache.
