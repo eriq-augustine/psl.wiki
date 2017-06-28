@@ -1,5 +1,5 @@
-PSL supports two primary types of rules: [Logical](#logical-rules) and [Arithmetic](#Arithmetic-Rules).
-Each of these types of rules support [weights](#weights) and [squaring](squaring).
+PSL supports two primary types of rules: [Logical](#logical-rules) and [Arithmetic](#arithmetic-rules).
+Each of these types of rules support [weights](#weights) and [squaring](#squaring).
 
 ## Logical Rules
 Logical rules in PSL are implications joined with logical operators (with the exception of [negative priors](#priors)).
