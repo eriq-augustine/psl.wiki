@@ -27,13 +27,13 @@ The `negation` operator is unary and functions as a `Lukasiewicz negation` opera
 ### Examples
 ```
 // The same rule written in two different ways.
-1.0: Nice(A) & Nice(B) -> Friends(A, B) ^2
-1.0: Friends(A, B) << Nice(A) && Nice(B) ^2
+Nice(A) & Nice(B) -> Friends(A, B)
+Friends(A, B) << Nice(A) && Nice(B)
 
 // Using a disjunction in the head instead of a conjunction in the body.
 // Also written two different ways.
-1.0: Friends(A, B) >> Nice(A) || Nice(B) ^2
-1.0: Nice(A) | Nice(B) <- Friends(A, B) ^2
+Friends(A, B) >> Nice(A) || Nice(B)
+Nice(A) | Nice(B) <- Friends(A, B)
 ```
 
 ## Arithmetic Rules
@@ -98,13 +98,13 @@ May be used with summation variables.
 ### Examples
 (Note that these rules are meant to show the semantics of arithmetic rules and may not make logical sense.)
 ```
-5.0: Friends(A, B) = 0.5 ^2
-5.0: Friends(A, +B) <= 1 ^2
-5.0: Friends(A, +B) / |B| <= 1 ^2
-5.0: @Min[2, |B|] * Friends(A, +B) <= 1 ^2
-5.0: Friends(A, +B) <= 1 ^2 {B: Nice(B)}
-5.0: Friends(A, B) <= Nice(A) + Nice(B) ^2
-5.0: Friends(A, B) >= 3.0 * Nice(A) - 2.0 * Nice(B) ^2
+Friends(A, B) = 0.5
+Friends(A, +B) <= 1
+Friends(A, +B) / |B| <= 1
+@Min[2, |B|] * Friends(A, +B) <= 1
+Friends(A, +B) <= 1 {B: Nice(B)}
+Friends(A, B) <= Nice(A) + Nice(B)
+Friends(A, B) >= 3.0 * Nice(A) - 2.0 * Nice(B)
 ```
 
 ## Weights
@@ -214,6 +214,24 @@ Two variables may be 100% similar, but equals will only evaluate to 1 unless the
 Evaluates to 1 when both side are not the same.
 This is a very common operator to use in most rules.
 
+For example, consider the following two rules:
+```
+Nice(A) && Nice(B) -> Friends(A, B)
+Nice(A) && Nice(B) && (A != B) -> Friends(A, B)
+```
+If A and B can both take the values "Alice" and "Bob", then the first rule would generate the following groundings:
+```
+Nice("Alice") && Nice("Alice") -> Friends("Alice", "Alice")
+Nice("Alice") && Nice("Bob") -> Friends("Alice", "Bob")
+Nice("Bob") && Nice("Bob") -> Friends("Bob", "Bob")
+Nice("Bob") && Nice("Alice") -> Friends("Bob", "Alice")
+```
+While the second rule would only generate two groundings:
+```
+Nice("Alice") && Nice("Bob") -> Friends("Alice", "Bob")
+Nice("Bob") && Nice("Alice") -> Friends("Bob", "Alice")
+```
+
 ` % (^)` - Non-Symmetric  
 Ensure that the reverse (or equal) paring of the two operands is not grounded.
 For example, consider the following two rules:
@@ -228,7 +246,7 @@ SimilarNames("Alice", "Bob") && ("Alice" % "Bob") -> SamePerson("Alice", "Bob")
 SimilarNames("Bob", "Alice") && ("Bob" % "Alice") -> SamePerson("Bob", "Alice")
 SimilarNames("Bob", "Bob") && ("Bob" % "Bob") -> SamePerson("Bob", "Bob")
 ```
-While the second rule would only one grounding:
+While the second rule would only generate one grounding:
 ```
 SimilarNames("Alice", "Bob") && ("Alice" % "Bob") -> SamePerson("Alice", "Bob")
 ```
