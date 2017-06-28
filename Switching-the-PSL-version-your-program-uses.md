@@ -13,3 +13,4 @@ To change the [[version|Change Log]] of PSL your project uses, edit your project
 ```
 
 Change the version element of each such dependency to a new version (all the same one) and rebuild.
+See [[Choosing a Version of PSL | Choosing a Version of PSL]] to decide how to specify your version.
