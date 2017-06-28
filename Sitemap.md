@@ -29,6 +29,7 @@
    - [[H2 Web Interface | H2 Web Interface]]
    - [[MOSEK Add On | MOSEK Add On]]
    - [[Working With Canary | Working With Canary]]
+   - [[Choosing a Version of PSL | Choosing a Version of PSL]]
 - [[Developing PSL | Developing PSL]]
    - [[Building PSL | Building PSL]]
    - [[PSL Administration | PSL Administration]]
@@ -41,3 +42,4 @@
    - [[Glossary | Glossary]]
    - [[Migrating to PSL 2 | Migrating to PSL 2]]
    - [[Sitemap | Sitemap]]
+   - [[Version Cheatsheet | Version Cheatsheet]]
