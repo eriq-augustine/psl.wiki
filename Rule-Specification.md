@@ -24,6 +24,18 @@ The body of an implication must be a conjunctive clause (contain only `and` oper
 The `negation` operator is unary and functions as a `Lukasiewicz negation` operator:
 `~A = 1 - A`
 
+### Examples
+```
+// The same rule written in two different ways.
+1.0: Nice(A) & Nice(B) -> Friends(A, B) ^2
+1.0: Friends(A, B) << Nice(A) && Nice(B) ^2
+
+// Using a disjunction in the head instead of a conjunction in the body.
+// Also written two different ways.
+1.0: Friends(A, B) >> Nice(A) || Nice(B) ^2
+1.0: Nice(A) | Nice(B) <- Friends(A, B) ^2
+```
+
 ## Arithmetic Rules
 Arithmetic rules are relations of two linear combinations.
 
@@ -83,8 +95,20 @@ May be used with summation variables.
 Returns the minimum of `A` and `B`.
 May be used with summation variables.
 
+### Examples
+(Note that these rules are meant to show the semantics of arithmetic rules and may not make logical sense.)
+```
+5.0: Friends(A, B) = 0.5 ^2
+5.0: Friends(A, +B) <= 1 ^2
+5.0: Friends(A, +B) / |B| <= 1 ^2
+5.0: @Min[2, |B|] * Friends(A, +B) <= 1 ^2
+5.0: Friends(A, +B) <= 1 ^2 {B: Nice(B)}
+5.0: Friends(A, B) <= Nice(A) + Nice(B) ^2
+5.0: Friends(A, B) >= 3.0 * Nice(A) - 2.0 * Nice(B) ^2
+```
+
 ## Weights
-Every rule must be either weighted, or unweighted.
+Every rule must be either weighted or unweighted.
 Unweighted rules are also called constraints since they are strictly enforced.
 
 ### Weighted
@@ -94,26 +118,27 @@ Weighted rules are prefixed with the weight and a colon:
 ```
 For example:
 ```
-2.5: Nice(A) & Nice(B) (A != B) -> Friends(A, B)
+2.5: Nice(A) & Nice(B) & (A != B) -> Friends(A, B)
 5.0: Friends(A, +B) <= 1
 10.0: Friends(A, +B) <= 1 {B: Nice(B)}
 ```
 
 ### Unweighted
-Unweighted rules are suffixed with the period:
+Unweighted rules are suffixed with a period:
 ```
 <rule> .
 ```
 For example:
 ```
-Nice(A) & Nice(B) (A != B) -> Friends(A, B) .
+Nice(A) & Nice(B) & (A != B) -> Friends(A, B) .
 Friends(A, +B) <= 1 .
 Friends(A, +B) <= 1 . {B: Nice(B)}
 ```
 
 ## Squaring
 Any weighted rule can choose to square their hinge-loss functions.
-Squaring the hinge-loss (or "squared potentials") often result in better performance.
+Squaring the hinge-loss (or "squared potentials") may result in better performance.
+Non-squared potentials tend to encourage a "winner take all" optimization, while squared potentials encourage more trading off.
 To square a rule, just suffix a `^2` to it:
 ```
 2.5: Nice(A) & Nice(B) (A != B) -> Friends(A, B) ^2
@@ -124,12 +149,12 @@ To square a rule, just suffix a `^2` to it:
 ## Priors
 You may specify priors for a predicate in PSL.
 A prior is specified on a specific predicate and affects all open ground atoms of that predicate.
-Priors in PSL must be weighted and support squaring.
+Priors in PSL must be weighted and may be squared.
 Priors tend to have low weights, since they are supposed to get overpowered by evidence.
 
 Note that priors are not the same as specifying an initial value for your open predicate in a data file.
 Once optimization starts, the initial value specified in the data file will quickly get changed and have little/no impact on the final optimization.
-A prior however, is a ground rule that becomes a full fledged potential function that participates in optimization.
+A prior however, is a ground rule that becomes a full fledged potential function that actively participates in optimization.
 
 ### Negative Priors
 Negative priors are the most common type of prior in PSL.
@@ -157,7 +182,7 @@ If you want all the ground atoms to take the same positive prior,  then you can 
 If you want different ground atoms to have different positive priors, then you will need to use a surrogate predicate.
 First, create a new closed predicate that corresponds 1-to-1 with your open predicate you wish to put the prior on.
 Then add observations for the surrogate predicate with the truth value being the prior you wish to put on that ground atom.
-No just create a rule that directly ties together the surrogate predicate to the open predicate.
+Now just create a rule that directly ties together the surrogate predicate to the open predicate.
 See the example below.
 
 #### Non-Uniform Prior Example
@@ -165,11 +190,11 @@ Consider a PSL program where we are trying to infer friendship (the `Friends` pr
 We may have a prior belief on the friendship quality between all people in our data.
 To encode this prior belief, we will first construct a surrogate predicate called `FriendsPrior` (the name does not matter).
 Now we will load `FriendsPrior` with observations where the truth value of the observation is our prior.
-Our data file may look something like:
+Our data file for `FriendsPrior` may look something like:
 ```
-Alice	Bob	1.0
-Alice	Charlie	0.75
-Bob	Charlie	0.33
+Alice   Bob     1.0
+Alice   Charlie 0.75
+Bob     Charlie 0.33
 ```
 
 Now we will add this rule that acts as our prior:
