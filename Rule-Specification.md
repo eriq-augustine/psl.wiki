@@ -1,31 +1,28 @@
-PSL supports two primary types of rules: **Logical** and **Arithmetic**.
-Each of these types of rules support **weights** and **squaring**.
+PSL supports two primary types of rules: [Logical](#logical-rules) and [Arithmetic](#Arithmetic-Rules).
+Each of these types of rules support [weights](#weights) and [squaring](squaring).
 
 ## Logical Rules
-Logical rules in PSL are implications joined with logical operators.
+Logical rules in PSL are implications joined with logical operators (with the exception of [negative priors](#priors)).
+Since PSL uses soft logic, hard logic operators are replaced with [Lukasiewicz operators](https://en.wikipedia.org/wiki/%C5%81ukasiewicz_logic#Real-valued_semantics).
 
 ### Operators
 `& (&&)` - Logical And  
-The `and` operator is binary and functions as a `Lukasiewicz and` operator:
+The `and` operator is binary and functions as a `Lukasiewicz t-norm` operator:
 `A & B = MAX(0, A + B - 1)`
 
 `| (||)` - Logical Or  
-The `or` operator is binary and functions as a `Lukasiewicz or` operator:
+The `or` operator is binary and functions as a `Lukasiewicz t-conorm` operator:
 `A | B = MIN(1, A + B)`
 
 `>> (->) / << (<-)` - Implication  
 The `implication` operator acts similar to the standard logical implication where the truth of the body implies the truth of the head.
 Note that the head is always the side the that arrow is pointing at and both directions are supported.
 It is most common to see rules where the body is on the left and the head is on the right.
-The body of an implication must be a conjunctive clause (contain `only` and operators) while the head must be a disjunctive clause (contain only `or` operators).
+The body of an implication must be a conjunctive clause (contain only `and` operators) while the head must be a disjunctive clause (contain only `or` operators).
 
 `~ (!)` - Negation  
 The `negation` operator is unary and functions as a `Lukasiewicz negation` operator:
 `~A = 1 - A`
-
-### Priors
-As a special case, you may specify a prior as a logical rule.
-Priors are not `implications`, but rather a direct declaration of knowledge.
 
 ## Arithmetic Rules
 Arithmetic rules are relations of two linear combinations.
@@ -122,6 +119,62 @@ To square a rule, just suffix a `^2` to it:
 2.5: Nice(A) & Nice(B) (A != B) -> Friends(A, B) ^2
 5.0: Friends(A, +B) <= 1 ^2
 10.0: Friends(A, +B) <= 1 ^2 {B: Nice(B)}
+```
+
+## Priors
+You may specify priors for a predicate in PSL.
+A prior is specified on a specific predicate and affects all open ground atoms of that predicate.
+Priors in PSL must be weighted and support squaring.
+Priors tend to have low weights, since they are supposed to get overpowered by evidence.
+
+Note that priors are not the same as specifying an initial value for your open predicate in a data file.
+Once optimization starts, the initial value specified in the data file will quickly get changed and have little/no impact on the final optimization.
+A prior however, is a ground rule that becomes a full fledged potential function that participates in optimization.
+
+### Negative Priors
+Negative priors are the most common type of prior in PSL.
+It assumes that all ground atoms for the predicate are zero.
+
+Negative priors may be specified using logical rules:
+```
+1.0: ~Friends(A, B) ^2
+```
+This prior can be interpreted as "By default, people are not friends".
+
+Arithmetic rules may also be used to specify a negative prior:
+```
+1.0: Friends(A, B) = 0 ^2
+```
+
+### Positive Priors
+Positive priors can be a little more tricky than negative priors.
+
+If you want all the ground atoms to take the same positive prior,  then you can just use an arithmetic rule:
+```
+1.0: Friends(A, B) = 0.75 ^2
+```
+
+If you want different ground atoms to have different positive priors, then you will need to use a surrogate predicate.
+First, create a new closed predicate that corresponds 1-to-1 with your open predicate you wish to put the prior on.
+Then add observations for the surrogate predicate with the truth value being the prior you wish to put on that ground atom.
+No just create a rule that directly ties together the surrogate predicate to the open predicate.
+See the example below.
+
+#### Non-Uniform Prior Example
+Consider a PSL program where we are trying to infer friendship (the `Friends` predicate).
+We may have a prior belief on the friendship quality between all people in our data.
+To encode this prior belief, we will first construct a surrogate predicate called `FriendsPrior` (the name does not matter).
+Now we will load `FriendsPrior` with observations where the truth value of the observation is our prior.
+Our data file may look something like:
+```
+Alice	Bob	1.0
+Alice	Charlie	0.75
+Bob	Charlie	0.33
+```
+
+Now we will add this rule that acts as our prior:
+```
+1.0: FriendsPrior(A, b) -> Friends(A, B) ^2
 ```
 
 ## Special Operators
