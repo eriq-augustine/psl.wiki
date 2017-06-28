@@ -70,7 +70,7 @@ Each rule must be fully specified with respects to weights and squaring.
 Constraints are specified as unweighted arithmetic rules.
 So all you need to do is make an arithmetic rule and either explicitly specify that it is unweighted (using the period syntax), or not specify a weight.
 
-```
+```groovy
 // An unweighted rule (constraint) explicitly specified with a period.
 model.add(
    rule: "Likes(A, +B) = 1 ."
