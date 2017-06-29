@@ -59,15 +59,37 @@ A summation can be used when you want to aggregate over a variable.
 You turn a variable into a summation variable by prefixing it with a `+`.
 Each sum variable can only be used once per expression, but you may have multiple different summation variables.
 
-### Select Statements
-Each summation variable can have at most one select statement.
-A select statement appears at the end of a rule and decides what values the summation variable can take.
-The select statement is a logical expression.
+### Filter Clauses
+A filter clause appears at the end of a rule and decides what values the summation variable can take.
+There can be multiple filter clauses for each rule, but each summation variable can have at most one filter clause.
+The filter clause is a logical expression, but uses hard logic rather than Lukasiewicz.
+All non-zero truth values are considered true in a filter expression.
 If this expression evaluates to zero for a value, then that value is not used in the summation.
-Valid things that may appear in the select statement are:
+Valid things that may appear in the filter clause are:
  - Constants
- - Variables apearing in the associated arithmetic expression
+ - Variables appearing in the associated arithmetic expression
+ - Closed predicates
  - The single summation variable that was defined as the argument
+
+```
+// Only sum up friends of A that are nice.
+Friends(A, +B) <= 1 {B: Nice(B)}
+
+// Only sum up friends of A that are similar to A.
+// Note that Similar must be a closed predicate.
+Friends(A, +B) <= 1 {B: Similar(A, B)}
+
+// Only sum up friends of A that are not similar to A.
+// Note that Similar must be a closed predicate.
+Friends(A, +B) <= 1 {B: !Similar(A, B)}
+
+// Only sum up friends of A where both A and B are nice and similar.
+// Note that Similar must be a closed predicate.
+Friends(A, +B) <= 1 {B: Nice(A) & Nice(B) & Similar(A, B)}
+
+// Only sum up combinations for friends where A is nice and B is not nice.
+Friends(+A, +B) <= 1 {A: Nice(A)} {B: !Nice(B)}
+```
 
 ### Coefficients
 Each term in an arithmetic rule can take an optional coefficient.
