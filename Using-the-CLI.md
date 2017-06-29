@@ -145,6 +145,8 @@ The body can have one or more predicates conjuncted together with the `&` that d
 The head of the rule should be a single predicate.
 The predicates that appear in the body and head can be any combination of open and closed predicate types.
 
+The [[Rule Specification | Rule Specification]] page contains the full syntax for PSL rules.
+
 ## Organizing your Data 
 In a `.data` file, you should first define your `predicates:` as shown in the above example.
 Use the `open` and `closed` keywords to characterize each predicate. 
