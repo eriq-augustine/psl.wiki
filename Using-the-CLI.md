@@ -89,7 +89,7 @@ The `^2` at the end of the rules indicates that the hinge-loss functions based o
 For more details on hinge-loss functions and squared potentials, see the publications on our [PSL webpage](http://psl.linqs.org). 
 
 #### Loading the Data
-Logical rules consist of predicates. The names of the predicates used in our model and possible substitutions of these predicates with actual entities from our network are defined inside the file `simple_lp.data`.
+PSL rules consist of predicates. The names of the predicates used in our model and possible substitutions of these predicates with actual entities from our network are defined inside the file `simple_lp.data`.
 Let's have a look:
 ```
 predicates:
@@ -108,7 +108,7 @@ targets:
 truth:
   Knows : ../data/knows_truth.txt
 ```
-In the `predicate` section, we list all the predicates that will be used in logical rules that define the model.
+In the `predicate` section, we list all the predicates that will be used in rules that define the model.
 The keyword `open` indicates that we want to infer some substitutions of this predicate while `closed` indicates that this predicate is fully observed.
 I.e. all substitutions of this predicate have known values and will behave as evidence for inference. 
 
@@ -127,12 +127,12 @@ Here, we give the actual values for the `Knows` predicate for all the people in 
 
 #### Inferring the Missing Values
 
-When we run the `java -jar psl-cli-CANARY.jar -infer -model simple_lp.psl -data simple_lp.data` command with the `-infer` flag, PSL's inference engine substitutes values from the data files into the logical rules of the model and runs inference on the targets.
+When we run the `java -jar psl-cli-CANARY.jar -infer -model simple_lp.psl -data simple_lp.data` command with the `-infer` flag, PSL's inference engine substitutes values from the data files into the rules of the model and runs inference on the targets.
 
 ## Writing PSL Rules
 
-To create a PSL model, you should define a set of weighted logical rules in a `.psl` file.
-Let's go over the basic logical syntax to write rules. Consider this very general rule form:
+To create a PSL model, you should define a set of rules in a `.psl` file.
+Let's go over the basic syntax to write rules. Consider this very general rule form:
 ```
 w: P(A,B) & Q(B,C) -> R(A,C) ^2
 ```
