@@ -10,8 +10,8 @@ Make sure the [[copyright notices | Updating the Copyright Notice]] are up to da
 ## Test the Code
 Remember to test the code and double check it is ready for release. To complete a release build, you will need all dependencies used by PSL even if not used by your changes, for example the [[MOSEK add-on | MOSEK-add-on]]. Make sure there are no errors or bugs.
 
-1. Compile the code. (Run `mvn clean -P compile`.)
-2. Run the tests. (Run `mvn test -P release`.)
+1. Compile the code. (Run `mvn clean`.)
+2. Run the tests. (Run `mvn test`.)
 
 ## Find the New Version Number
 Stable version numbers are of the format x.y or x.y.z, where
@@ -67,8 +67,8 @@ git push origin :WORKING_BRANCH
 
 With the new stable version checked out, on a machine with file system access to the repository, in the top level directory of the project (the one with the PSL project pom.xml file, not any of the subprojects), run the following commands:
 ```sh
-mvn clean -P release
-mvn deploy -P release
+mvn clean
+mvn deploy
 ```
 
 # Last Steps
