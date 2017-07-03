@@ -8,19 +8,20 @@ A release is a single commit that increments the software's version number to a 
 Make sure the [[copyright notices | Updating the Copyright Notice]] are up to date.
 
 ## Test the Code
-Remember to test the code and double check it is ready for release. To complete a release build, you will need all dependencies used by PSL even if not used by your changes, for example the [[MOSEK add-on | MOSEK-add-on]]. Make sure there are no errors or bugs.
-
-1. Compile the code. (Run `mvn clean`.)
-2. Run the tests. (Run `mvn test`.)
+Remember to test the code and double check it is ready for release.
+To clean, compile, and test the code, you can do:
+```
+mvn clean test
+```
 
 ## Find the New Version Number
-Stable version numbers are of the format x.y or x.y.z, where
+Stable version numbers are of the format x.y.z, where
 
 * x = major version
 * y = minor version
 * z = patch version
 
-The git branch the code is on (the working branch) should already have a version number in its `pom.xml` files of the form x.y.z-SNAPSHOT. Whatever x.y.z-SNAPSHOT is, the new version will be x.y.z. Note that the patch version is not written if it is 0. For example, version 1.1 is always written as x.y, not x.y.z. If the new version is just of the form x.y, ignore the ".z" in the below instructions.
+The git branch the code is on (the working branch) should already have a version number in its `pom.xml` files of the form x.y.z-SNAPSHOT. Whatever x.y.z-SNAPSHOT is, the new version will be x.y.z.
 
 # Create the Stable Release
 
