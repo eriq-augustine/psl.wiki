@@ -17,9 +17,10 @@ All the occurrences of a PSL version number should be kept in sync, i.e., have t
 # Edit the code
 
 Each `pom.xml` has **only one** instance of the version number that will need to be changed.
-You can change each instance manually, or use the following command (replacing `2.0.0-SNAPSHOT` and `2.1.0-SNAPSHOT` with the actual versions):
+You can change each instance manually, or use the following commands (replacing `2.0.0-SNAPSHOT` and `2.1.0-SNAPSHOT` with the actual versions):
 ```sh
-find . -name pom.xml | xargs sed -i 's#<version>2.0.0-SNAPSHOT</version>#<version>2.1.0-SNAPSHOT</version>#g'
+find . -name pom.xml | xargs grep '<version>2.0.0-SNAPSHOT</version>' # Examine the results and ensure that you are only updating correct references.
+find . -name pom.xml | xargs sed -i 's#<version>2.0.0-SNAPSHOT</version>#<version>2.1.0-SNAPSHOT</version>#g' # Perform the actual replacement.
 ```
 
 # Commit
