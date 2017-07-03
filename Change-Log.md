@@ -1,3 +1,19 @@
+Version 2.0.0 (https://github.com/linqs/psl/tree/2.0.0)
+   - Add a new type of rule called [[Arithmetic Rules | Rule Specification#arithmetic-rules]].
+      - The use case previously satisfied by [[Constraints | Constraints]] have been replaced by arithmetic rules.
+   - The [[Rule Syntax | Rule Specification]] has been expanded to accomodate arithmetic rules.
+      - Rules in Groovy may now be specified [[using strings | Rule Specification in Groovy#string-syntax]].
+      - Rules in Groovy may now be specified [[in bulk | Rule Specification in Groovy#bulk-string-syntax]] using large strings or files.
+   - A [[CLI Interface | Using the CLI]] has been added to PSL to help develop program more quickly.
+   - All PSL packages [[have been renamed | Migrating to PSL 2#naming-changes]] from `edu.umd.cs` to `org.linqs`.
+   - [[PSL Examples | Examples]] have been relocated to an [external repository](https://bitbucket.org/linqs/psl-examples) instead of a maven archetype.
+   - Many non-critical components [[have been moved out | Migrating to PSL 2#util-and-experimental-breakout]] to two external repositories:
+      - [PSL Utils](https://github.com/linqs/psl-utils)
+      - [PSL Experimental](https://github.com/linqs/psl-experimental)
+   - The PSL [[Maven Repository | Migrating to PSL 2#maven-repository-move]] has been moved.
+   - Bug fixes.
+   - Performances Enhancements.
+
 Version 1.2.1 (https://github.com/linqs/psl/tree/1.2.1)
 * Bug fix for External Function registration 
 
