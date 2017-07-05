@@ -12,7 +12,7 @@ The new endpoint will redirect to a https endpoint that may be used if necessary
 All packages have been renamed from `edu.umd.cs.*` to `org.linqs.*`.
 
 ### Renames/Moves
- - `edu.umd.cs.psl.model.argument` → `org.linqs.psl.model.term`
+ - `edu.umd.cs.psl.model.argument.ArgumentType` → `org.linqs.psl.model.term.ConstantType`
 
 ## Usage Changes
 
