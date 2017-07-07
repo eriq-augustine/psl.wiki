@@ -1,3 +1,6 @@
+Version 2.0.0
+ - Removed confidence value from ground atoms.
+
 Version 2.0.0 (https://github.com/linqs/psl/tree/2.0.0)
    - Add a new type of rule called [[Arithmetic Rules | Rule Specification#arithmetic-rules]].
       - The use case previously satisfied by [[Constraints | Constraints]] have been replaced by arithmetic rules.
