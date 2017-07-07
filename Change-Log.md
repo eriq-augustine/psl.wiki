@@ -1,4 +1,4 @@
-Version 2.0.0
+Version 2.1.0
  - Removed confidence value from ground atoms.
 
 Version 2.0.0 (https://github.com/linqs/psl/tree/2.0.0)
