@@ -39,7 +39,9 @@ This page contains few of the most-common errors new PSL users encounter and som
         at org.codehaus.groovy.runtime.callsite.PogoMetaClassGetPropertySite.getProperty(PogoMetaClassGetPropertySite.java:51)
         at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callGroovyObjectGetProperty(AbstractCallSite.java:307)
         at org.linqs.psl.example.expsearch.ExpSearch.defineRules
+
 **Cause**: Check that the predicate names used in the rules are the same as the predicates defined. Groovy syntax requires that all variable names start with a capital letter. 
+
 **Fix**:
 1. You can capitalize at least the first letter of the variable
 2. (recommended solution) Use string rules - put quotes around the actual rule.
