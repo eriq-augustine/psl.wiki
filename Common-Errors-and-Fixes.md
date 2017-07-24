@@ -38,7 +38,6 @@ This page contains few of the most-common errors new PSL users encounter and som
         at groovy.lang.ExpandoMetaClass.getProperty(ExpandoMetaClass.java:1167)
         at org.codehaus.groovy.runtime.callsite.PogoMetaClassGetPropertySite.getProperty(PogoMetaClassGetPropertySite.java:51)
         at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callGroovyObjectGetProperty(AbstractCallSite.java:307)
-        at org.linqs.psl.example.expsearch.ExpSearch.defineRules
 
 **Cause**: Check that the predicate names used in the rules are the same as the predicates defined. Groovy syntax requires that all variable names start with a capital letter. 
 
@@ -47,6 +46,25 @@ This page contains few of the most-common errors new PSL users encounter and som
 2. (recommended solution) Use string rules - put quotes around the actual rule.
 ( Nice(A) & Nice(B) ) >> Friends(A, B) becomes '( Nice(A) & Nice(B) ) >> Friends(A, B)'
 
+---
+
+**Error**: Exception in thread "main" java.lang.IllegalArgumentException: Data length does not match: X Y
+        at org.linqs.psl.database.rdbms.RDBMSDataLoader$RDBMSTableInserter.insertInternal(RDBMSDataLoader.java:160)
+        at org.linqs.psl.database.rdbms.RDBMSDataLoader$RDBMSTableInserter.insert(RDBMSDataLoader.java:142)
+        at org.linqs.psl.database.rdbms.RDBMSDataLoader$RDBMSInserter.insert(RDBMSDataLoader.java:82)
+        at org.linqs.psl.utils.dataloading.InserterUtils$2.create(InserterUtils.java:87)
+        at org.linqs.psl.utils.dataloading.InserterUtils$2.create(InserterUtils.java:82)
+        at org.linqs.psl.utils.dataloading.file.LoadDelimitedData.loadTabData(LoadDelimitedData.java:52)
+        at org.linqs.psl.utils.dataloading.InserterUtils.loadDelimitedData(InserterUtils.java:82)
+        at org.linqs.psl.utils.dataloading.InserterUtils$loadDelimitedData.call(Unknown Source)
+        at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:48)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:113)
+        at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:141
+
+**Cause**: It found X number of columns in your data row but the predicate was defined to take Y
+The default delimiter for LoadDelimitedData() is a "\t".
+
+**Fix**: Make sure that your data is free of the delimiter you are using for LoadDelimitedData()
 
 To-Dos:
 ====
