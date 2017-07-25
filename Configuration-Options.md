@@ -726,27 +726,6 @@
 ***Defining Class***: org.linqs.psl.optimizer.conic.ipm.cg.ConjugateGradientIPM  
 ***Description***:    Key for double property. The ConjugateGradientIPM will throw an exception if the conjugate graident solver reaches an iterate whose residual is at least this value times the initial residual.  
 
-***Key***:            rdbmsdatastore.valuecolumn  
-***Type***:           String  
-***Default Value***:  truth  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for String property for the name of the value column in the database.  
-
-***Key***:            rdbmsdatastore.confidencecolumn  
-***Type***:           String  
-***Default Value***:  confidence  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for String property for the name of the confidence column in the database.  
-
-***Key***:            rdbmsdatastore.partitioncolumn  
-***Type***:           String  
-***Default Value***:  partition  
-***Module***:         psl-core  
-***Defining Class***: org.linqs.psl.database.rdbms.RDBMSDataStore  
-***Description***:    Key for String property for the name of the partition column in the database.  
-
 ***Key***:            rdbmsdatastore.usestringids  
 ***Type***:           boolean  
 ***Default Value***:  true  
