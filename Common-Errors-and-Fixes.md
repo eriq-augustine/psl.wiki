@@ -1,4 +1,4 @@
-This page contains few of the most-common errors new PSL users encounter and some quick troubleshooting steps.
+This page contains few of the most-common errors new PSL users encounter, quick troubleshooting steps and some common modeling tips and explanations.
 
 **Error**: Exception in thread "main" java.lang.RuntimeException: Unknown property: [variable_name]
         at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
@@ -65,6 +65,36 @@ This page contains few of the most-common errors new PSL users encounter and som
 The default delimiter for LoadDelimitedData() is a "\t".
 
 **Fix**: Make sure that your data is free of the delimiter you are using for LoadDelimitedData()
+
+---
+
+There could be three kinds of targets:
+1. Unobserved target: 
+**Description**: There are no observed values of the target predicate
+**What to do**: Most common solution is to add a negative prior and perform inference
+
+2. Some target atoms are observed/have a prior value: 
+**Description**: Some of the target have initial values, some are unobserved
+
+There are two flavours to this:
+2a. We want to infer better values for the initial ones and infer values for the unobserved ones
+2b. We are satisfied with the observed ones, **only** want to infer for the unobserved ones
+
+**What to do**: 
+2a. The intial observed values are essentially non-uniform priors which gives the predicates the intial "ovserved" value while allowing it to be infered to a different value (as evidence supports). Since a non-uniform prior is supplied, a negative prior does not need to be supplied.
+2b. Standard PSL usage - you load the observations and targets into different partitions (we typically call them the "observed" and "target" partitions).
+Then during inference, you use the target partition as the write partition and the observed partition as the read partition. A quick way to do this is to omit the observed atoms from the target file. This is essentially splitting up the predicate between partitions.
+
+3. All target atoms have a prior value:
+**Description**: The target have initial values but you want to infer better values
+**What to do**: If the intial values are non-uniform, then introduce an intermediary predicate. The intial values are loaded into this intermediary predicate and then it could simply be intermediaryPredicate -> finalPredicate which will contain the better values.
+If the initial values are uniform, simply run inference to get to the final values.
+
+Different types of priors:
+1. No prior (very rare for targets)
+2. Uniform negative prior (all atoms take the same prior. either ~(targetPredicate) or targetPredicate(variable) = 0)
+3. Uniform positive prior (all atoms take the same prior. implemented with an arithmetic rule - targetPredicate(variable) = 1).
+4. Non-uniform prior (implemented with a dummy predicate).
 
 To-Dos:
 ====
