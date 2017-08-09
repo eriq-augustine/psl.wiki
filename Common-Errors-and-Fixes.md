@@ -1,21 +1,6 @@
 This page contains few of the most-common errors new PSL users encounter, quick troubleshooting steps and some common modeling tips and explanations.
 
----
-
-**Error**: `java.lang.RuntimeException: Unknown property: [variable_name]`
-
-**Cause**:
-Check that the predicate names used in the rules are the same as the predicates defined.
-Groovy syntax requires that all variable names **start with a capital letter**. 
-
-**Fix**:
-1. You can capitalize at least the first letter of the variable
-2. (recommended solution) Use string rules - put quotes around the actual rule.
-( Nice(A) & Nice(B) ) >> Friends(A, B) becomes '( Nice(A) & Nice(B) ) >> Friends(A, B)'
-
-**Example Stacktrace**:
-```
-Exception in thread "main" java.lang.RuntimeException: Unknown property: foo
+**Error**: Exception in thread "main" java.lang.RuntimeException: Unknown property: [variable_name]
         at sun.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
         at sun.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:62)
         at sun.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
@@ -53,28 +38,17 @@ Exception in thread "main" java.lang.RuntimeException: Unknown property: foo
         at groovy.lang.ExpandoMetaClass.getProperty(ExpandoMetaClass.java:1167)
         at org.codehaus.groovy.runtime.callsite.PogoMetaClassGetPropertySite.getProperty(PogoMetaClassGetPropertySite.java:51)
         at org.codehaus.groovy.runtime.callsite.AbstractCallSite.callGroovyObjectGetProperty(AbstractCallSite.java:307)
-```
+
+**Cause**: Check that the predicate names used in the rules are the same as the predicates defined. Groovy syntax requires that all variable names start with a capital letter. 
+
+**Fix**:
+1. You can capitalize at least the first letter of the variable
+2. (recommended solution) Use string rules - put quotes around the actual rule.
+( Nice(A) & Nice(B) ) >> Friends(A, B) becomes '( Nice(A) & Nice(B) ) >> Friends(A, B)'
 
 ---
 
-**Error**: `java.lang.IllegalArgumentException: Data length does not match: X Y`
-
-**Cause**:
-This error is caused when loading data into PSL.
-PSL found X number of columns in your data row but the predicate was defined to take Y.
-This could mean that you have too few or too many delimters in your data row.
-This could be especially difficult to diagnose if your data is embedded with a delimiter.
-The default delimiter for the LoadDelimitedData* methods is a single tab ("\t").
-
-**Fix**:
-Check to make sure that each row of your data has the exact number of delimiters and your are loading into the correct predicate.
-If you are using an advanced text editor (like vim), you can do tricks like deleting all lines that do not have the exact number of delimiters.
-(For example if you are using vim, comma is your delimiter, and your have a predicate with three arguments; you can use: `%g/^[^,]*,[^,]*,[^,]*$/d` to delete all correct lines.)
-You can also change the delimiter as an argument to the LoadDelimitedData* methods.
-
-**Example Stacktrace**:
-```
-Exception in thread "main" java.lang.IllegalArgumentException: Data length does not match: 4 3
+**Error**: Exception in thread "main" java.lang.IllegalArgumentException: Data length does not match: X Y
         at org.linqs.psl.database.rdbms.RDBMSDataLoader$RDBMSTableInserter.insertInternal(RDBMSDataLoader.java:160)
         at org.linqs.psl.database.rdbms.RDBMSDataLoader$RDBMSTableInserter.insert(RDBMSDataLoader.java:142)
         at org.linqs.psl.database.rdbms.RDBMSDataLoader$RDBMSInserter.insert(RDBMSDataLoader.java:82)
@@ -86,34 +60,41 @@ Exception in thread "main" java.lang.IllegalArgumentException: Data length does 
         at org.codehaus.groovy.runtime.callsite.CallSiteArray.defaultCall(CallSiteArray.java:48)
         at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:113)
         at org.codehaus.groovy.runtime.callsite.AbstractCallSite.call(AbstractCallSite.java:141
-```
 
 **Cause**: It found X number of columns in your data row but the predicate was defined to take Y
-ehe default delimiter for LoadDelimitedData() is a "\t".
+The default delimiter for LoadDelimitedData() is a "\t".
 
 **Fix**: Make sure that your data is free of the delimiter you are using for LoadDelimitedData()
 
 ---
 
 There could be three kinds of targets:
-1. Unobserved target: 
+1. Unobserved target:
+
 **Description**: There are no observed values of the target predicate
+
 **What to do**: Most common solution is to add a negative prior and perform inference
 
 2. Some target atoms are observed/have a prior value: 
+
 **Description**: Some of the target have initial values, some are unobserved
 
 There are two flavours to this:
-2a. We want to infer better values for the initial ones and infer values for the unobserved ones
-2b. We are satisfied with the observed ones, **only** want to infer for the unobserved ones
+a. We want to infer better values for the initial ones and infer values for the unobserved ones
+
+b. We are satisfied with the observed ones, **only** want to infer for the unobserved ones
 
 **What to do**: 
-2a. The intial observed values are essentially non-uniform priors which gives the predicates the intial "ovserved" value while allowing it to be infered to a different value (as evidence supports). Since a non-uniform prior is supplied, a negative prior does not need to be supplied.
-2b. Standard PSL usage - you load the observations and targets into different partitions (we typically call them the "observed" and "target" partitions).
+
+a. The intial observed values are essentially non-uniform priors which gives the predicates the intial "ovserved" value while allowing it to be infered to a different value (as evidence supports). Since a non-uniform prior is supplied, a negative prior does not need to be supplied.
+
+b. Standard PSL usage - you load the observations and targets into different partitions (we typically call them the "observed" and "target" partitions).
 Then during inference, you use the target partition as the write partition and the observed partition as the read partition. A quick way to do this is to omit the observed atoms from the target file. This is essentially splitting up the predicate between partitions.
 
 3. All target atoms have a prior value:
+
 **Description**: The target have initial values but you want to infer better values
+
 **What to do**: If the intial values are non-uniform, then introduce an intermediary predicate. The intial values are loaded into this intermediary predicate and then it could simply be intermediaryPredicate -> finalPredicate which will contain the better values.
 If the initial values are uniform, simply run inference to get to the final values.
 
