@@ -51,4 +51,4 @@ Using the canary in the CLI just means grabbing the new jar file from the [Maven
 ### How do I update my Canary?
 If you are using the versioned canary, then just update your version numbers in your pom.
 If you are using the unversioned canary, then you will have to delete the old canary from your Maven cache.
-On Lunix/Mac, this is at: `~/.m2/repository/org/linqs/psl*/CANARY*`
+On Lunix/Mac, this is at: `~/.m2/repository/org/linqs/psl*/CANARY`
