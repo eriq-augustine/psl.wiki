@@ -41,7 +41,7 @@ The use canary, simply change your PSL version in your `pom.xml` to `CANARY` or 
 </dependencies>
 ```
 
-### How do I upgrade my Canary?
+### How do I update my Canary?
 If you are using the versioned canary, then just update your version numbers in your pom.
 If you are using the unversioned canary, then you will have to delete the old canary from your Maven cache.
 On Lunix/Mac, this is at: `~/.m2/repository/org/linqs/psl*/CANARY`
