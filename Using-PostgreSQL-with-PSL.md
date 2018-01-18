@@ -1,4 +1,4 @@
-In addition to [H2](http://www.h2database.com/html/main.html), PSL supports using [PostgreSQL](https://www.postgresql.org/) (or Postgres for short as a database backend.
+In addition to [H2](http://www.h2database.com/html/main.html), PSL supports using [PostgreSQL](https://www.postgresql.org/) (or "Postgres" for short as a database backend.
 Often the slowest operation in PSL (and all SRL systems in general) is grounding.
 PSL uses "bottom-up" grounding which formulates the grounding for each rule as a SQL query.
 This means that the choice of database backend can have large performance impacts.
@@ -12,7 +12,7 @@ Databases are created as flat files (or fully in-memory).
 This makes H2 more lightweight and easy to configure.
 It is ideal for publishing experiments for papers that other may want to reproduce with ease.
 H2 will also hold information and data in memory (the same memory space that your PSL program is in).
-This make certain operations fast:
+This makes certain operations fast:
  - Initiating a database operation (including a query).
  - Getting database/table metadata.
  - Inserting data.
@@ -22,20 +22,20 @@ H2 has a simplified query planner, index structure, and data management.
 As a result, it it often slow when queries get big (lots of ground rules) and/or complicated (rules with many atoms/predicates).
 To counter these drawbacks, PSL also supports using a Postgres database backend.
 
-Postgres follows the pattern of a more typical database engine where there is a server installed on some server which accepts connections from clients.
+Postgres follows the pattern of a more typical database engine where there is a service installed on some server (which may be the local machine) which accepts connections from clients.
 Postgres is a production-grade, open source database engine and can easily scale into terabytes (but hopefully you are working with much less data).
 Because Postgres is not embedded, it can be more complicated and robust.
-The per-query overhead is higher with Postrges (because it needs to talk to another (possibly remote) process), but the queries typically run much faster.
+The per-query overhead is higher with Postgres (because it needs to talk to another (possibly remote) process), but the queries typically run much faster.
 
 For simple/small queries (ones that typically run in less than 10 seconds), we typically see H2 and Postgres preforming similarly (or H2 even faster).
-However with larger queries, Postgres often run 1-3 order of magnitude faster.
+However with larger queries, Postgres often runs 1-3 orders of magnitude faster.
 The more data, the greater the difference between the two.
 A general rule of thumb is that if you have more than 1 million groundings, consider switching to Postgres.
 
 ## Installing Postgres
 We recommend at least Postgres v9.5.
 The Postgres website has all the directions you should need for [installing Postgres](https://www.postgresql.org/download/).
-If you still have issues, just try searching for it.
+If you still have issues, just try searching the internet for it.
 Postgres is very popular, so the internet should have a wealth of answers for you.
 
 ## Setting Up The Database
@@ -53,6 +53,7 @@ local all all trust
 
 ### Database
 Creating a database in Postgres can be done with the `createdb` command.
+You can call your database whatever you want.
 
 ```sh
 createdb psl
@@ -68,7 +69,7 @@ createuser -s jay
 ```
 
 ### Configuration
-To get the most performance out of your database, we typically use some additional configuration options.
+To get the most performance out of our database, we typically use some additional configuration options.
 These are fully optional and PSL will run fine without them.
 The general themes of the options are to increase the memory, decrease durability (since we will generally not need the database after PSL completes), and force some query plans.
 These options should be in your `postgresql.conf` file.
@@ -97,7 +98,7 @@ wal_level = minimal
 checkpoint_timeout = 30
 ```
 
-## Using PostrgeSQL in PSL
+## Using PostgreSQL in PSL
 
 ### Groovy
 To use Postgres in the Groovy interface, just use the [PostgreSQLDriver](https://linqs-data.soe.ucsc.edu/psl-docs/docs/psl/develop-head/org/linqs/psl/database/rdbms/driver/PostgreSQLDriver.html) instead of the [H2DatabaseDriver](https://linqs-data.soe.ucsc.edu/psl-docs/docs/psl/develop-head/org/linqs/psl/database/rdbms/driver/H2DatabaseDriver.html).
@@ -111,7 +112,7 @@ DataStore dataStore = new RDBMSDataStore(new PostgreSQLDriver("psl", true), conf
 ```
 
 ### CLI
-To use Postgres in the CLI, just use the `--postrges` (`-p`) option.
+To use Postgres in the CLI, just use the `--postgres` (`-p`) option.
 This flag has one required argument, the name of the database to connect to.
 This means that currently, you must be able to connect to that database as the current user (the one invoking PSL) without a password.
 
