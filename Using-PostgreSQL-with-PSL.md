@@ -1,4 +1,4 @@
-In addition to [H2](http://www.h2database.com/html/main.html), PSL supports using [PostgreSQL](https://www.postgresql.org/) (or "Postgres" for short as a database backend.
+In addition to [H2](http://www.h2database.com/html/main.html), PSL supports using [PostgreSQL](https://www.postgresql.org/) (or "Postgres" for short) as a database backend.
 Often the slowest operation in PSL (and all SRL systems in general) is grounding.
 PSL uses "bottom-up" grounding which formulates the grounding for each rule as a SQL query.
 This means that the choice of database backend can have large performance impacts.
