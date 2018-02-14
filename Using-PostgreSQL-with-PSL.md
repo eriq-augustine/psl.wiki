@@ -95,6 +95,7 @@ enable_nestloop = off
 max_wal_size = 2GB
 wal_buffers = 32MB
 wal_level = minimal
+max_wal_senders = 0
 checkpoint_timeout = 30
 ```
 
