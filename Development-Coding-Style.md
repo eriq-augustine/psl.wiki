@@ -1,8 +1,8 @@
 Follow the [Google style guide](https://google.github.io/styleguide/javaguide.html) with the following exceptions:
  - Non static imports are separated into in three blocks (in this order):
-  - Classes within the PSL project.
-  - Third party classes not part of the Java standard library.
-  - Java standard library classes.
+   - Classes within the PSL project.
+   - Third party classes not part of the Java standard library.
+   - Java standard library classes.
  - Indentation is 4 spaces.
  - Consecutive blank lines are not allowed.
  - Avoid block comments (/* */) inside methods.
