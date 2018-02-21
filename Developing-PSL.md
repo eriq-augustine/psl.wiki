@@ -15,6 +15,8 @@ You can install PSL to your local Maven repository by running
 ```
 >> mvn install
 ```
+## Style
+Follow the style defined in the [[Development Coding Style]] page.
 ## Best practices
 
 ## Git policies
