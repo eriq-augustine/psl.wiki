@@ -6,3 +6,4 @@ Follow the [Google style guide](https://google.github.io/styleguide/javaguide.ht
  - Indentation is 4 spaces.
  - Consecutive blank lines are not allowed.
  - Avoid block comments (/* */) inside methods.
+ - Don't use `@author` tags in javadoc comments.
