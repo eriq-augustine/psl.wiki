@@ -5,7 +5,7 @@ Welcome to the PSL software Wiki!
 To get started with PSL you can follow one of these guides: 
 - [[Command Line Interface for New Users | Using the CLI]]: If you are new to PSL we suggest that you start with our Command Line Interface (CLI), which allows you to write a complete model in a simple text file. 
 
-- [[Groovy for Intermediate Users | Using the Groovy Interface]]: If you are comfortable with Java/Groovy, and want to get your hands dirty with advanced modeling capabilities we recommend that you use our Groovy interface. 
+- [[Groovy for Intermediate Users | Using the Groovy Interface]]: If you are comfortable with Java/Groovy and want to get your hands dirty with advanced modeling capabilities, we recommend that you use our Groovy interface. 
 
 - [[Java for Application Developers | Using the Java Interface]]: If you plan on integrating PSL into your own applications, and will need direct access to the Java API, refer to this guide.
 
@@ -19,7 +19,7 @@ PSL is a machine learning framework for building probabilistic models developed 
 ## Resources
 ### [[Examples | Examples]]
 
-### [API Refernce](https://linqs-data.soe.ucsc.edu/psl-docs/)
+### [API Reference](https://linqs-data.soe.ucsc.edu/psl-docs/)
 
 ### [[Migration Guide | Migrating to PSL 2]]
 We are improving PSL all the time, and now have two versions! If you are migrating from PSL 1.0 to 2.0 please refer to our Migration Guide.
