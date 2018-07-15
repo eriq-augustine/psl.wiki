@@ -109,7 +109,7 @@ I.e. all substitutions of this predicate have known values and will behave as ev
 
 For our simple example, we fully observe where people have lived and what things they like (or dislike).
 Thus, `Likes` and `Lived` are both closed predicates.
-We are aware of some instances of people knowing each other, but wish to infer the other insatnces `Knows` an open predicate.
+We are aware of some instances of people knowing each other, but wish to infer the other instances `Knows` an open predicate.
 
 In the `observations` section, for each predicate for which we have observations, we specify the name of the tab-separated file containing the observations.
 For example, `knows_obs.txt` and `lived_obs.txt` specifies which people know each other and where some of these people live, respectively.
