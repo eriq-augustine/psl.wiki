@@ -142,7 +142,7 @@ The [[Rule Specification | Rule Specification]] page contains the full syntax fo
 In a `.data` file, you should first define your `predicates:` as shown in the above example.
 Use the `open` and `closed` keywords to characterize each predicate. 
 
-An `closed` predicate is a predicate whose values are always observed.
+A `closed` predicate is a predicate whose values are always observed.
 For example, the `knows` predicate from the simple example is closed because we fully observe the entire network of people that know one another.
 On the other hand, an `open` predicate is a predicate where some values may be observed, but some values are missing and thus, need to be inferred.  
 
