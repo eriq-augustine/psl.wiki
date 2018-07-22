@@ -120,6 +120,8 @@ In `knows_targets.txt`, we specify the pairs of people for whom we wish to infer
 The `truth` section specifies a `.txt` file that provides a set of ground truth observations for each open predicate.
 Here, we give the actual values for the `Knows` predicate for all the people in the network as training labels. We describe the the general data loading scheme in more detail in the sections below.
 
+More advanced features of the `.data` file can be found on the [[CLI Data File Format]] page.
+
 ## Writing PSL Rules
 
 To create a PSL model, you should define a set of rules in a `.psl` file.
