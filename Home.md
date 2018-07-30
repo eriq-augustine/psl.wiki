@@ -9,8 +9,6 @@ To get started with PSL you can follow one of these guides:
 PSL requires Java, so before you start make sure that you have [[Java | Prerequisites]] installed. 
 
 ## Learning More About PSL
-PSL is a machine learning framework for building probabilistic models developed by the Statistical Relational Learning group [[ LINQS | http://linqs.cs.umd.edu/projects/]] at the University of Maryland and the University of California Santa Cruz. PSL has produced state-of-the-art results in many areas spanning natural language processing, social-network analysis, and computer vision. The complete list of publications and projects is available on the [[PSL homepage | http://psl.cs.umd.edu ]]. The homepage also has several [[videos | http://psl.cs.umd.edu/details.php]], to introduce you to PSL.
-
 Probabilistic soft logic (PSL) is a machine learning framework for developing probabilistic models.
 PSL models are easy to use and fast.
 You can define models using a straightforward logical syntax and solve them with fast convex optimization.
