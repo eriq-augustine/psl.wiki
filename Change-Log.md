@@ -1,4 +1,4 @@
-Version 2.1.0
+Version 2.1.0 (https://github.com/linqs/psl/tree/2.1.0)  
 [Full Change Information](https://psl.linqs.org/blog/2018/07/30/psl-2.1.0-release.html)
 
    - PostgreSQL Database Backend
