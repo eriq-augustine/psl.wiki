@@ -11,7 +11,7 @@ All data is stored in tables organized by predicate (one predicate to a table).
 
 Databases are created using their constructor.
 
-In this diagram, you can see how the data resides in the DataStore:
+In this diagram, you can see how the data resides in the DataStore:  
 ![DataStore](https://linqs-data.soe.ucsc.edu/public/images/PSL%20Data%20Storage%20-%20DataStore.png)
 
 ## Database
@@ -19,15 +19,15 @@ The [Database](../blob/master/psl-core/src/main/java/org/linqs/psl/database/Data
 This makes it easy to do things like have observations and truth in the same database without worrying about one leaking into the other.
 
 To get a database, you call [DataStore.getDatabase](https://linqs-data.soe.ucsc.edu/psl-docs/docs/psl/develop-head/org/linqs/psl/database/DataStore.html) on a DataStore.  
-`getDatabase()` takes three arguments:
+`getDatabase()` takes two required arguments and one variadic argument:
 1. The write partition (this partition will be marked as read/write).
-2. The predicates to be considered "closed".
+2. A set of predicates to be considered "closed".
 3. Any number of read partition (these partitions will all be marked as read-only).
 
-In this diagram, you can see what a Database set up for inference looks like:
+In this diagram, you can see what a Database set up for inference looks like:  
 ![Database - Inference](https://linqs-data.soe.ucsc.edu/public/images/PSL%20Data%20Storage%20-%20RV%20Database.png)
 
-In this diagram, you can see what a Database set up as a truth for weight learning or evaluation looks like:
+In this diagram, you can see what a Database set up as a truth for weight learning or evaluation looks like:  
 ![Database - Truth](https://linqs-data.soe.ucsc.edu/public/images/PSL%20Data%20Storage%20-%20Truth%20Database.png)
 
 ## Partition
