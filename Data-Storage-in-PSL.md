@@ -36,6 +36,6 @@ Every ground atom (piece of data) belongs to **exactly one** partition.
 Within a partition, all data must be unique (an exception will be thrown during data loading if this is broken).
 
 In most cases, you will want two or three partitions for inference:
- - Observations - for observed data that has a fixed value.
- - Targets - for the data you want to infer.
- - Truth - optional truth values for that targets that you can use for evaluation.
+ - `observations` - for observed data that has a fixed value.
+ - `targets` - for the data you want to infer.
+ - `truth` - optional truth values for that targets that you can use for evaluation.
