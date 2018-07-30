@@ -7,7 +7,7 @@ There are several levels of data abstraction in PSL to help manage and isolate d
 The [DataStore](../blob/master/psl-core/src/main/java/org/linqs/psl/database/DataStore.java) represents the physical place that all the data is stored.
 It matches one-to-one with an actual RDBMS database instance (either H2 or PostgreSQL).
 
-All data is stored in tables by predicate (one predicate to a table).
+All data is stored in tables organized by predicate (one predicate to a table).
 
 Databases are created using their constructor.
 
@@ -18,7 +18,7 @@ In this diagram, you can see how the data resides in the DataStore:
 The [Database](../blob/master/psl-core/src/main/java/org/linqs/psl/database/Database.java) is like a view onto a DataStore where subsets of the data are assigned to be read/write, read-only, or inaccessible.
 This makes it easy to do things like have observations and truth in the same database without worrying about one leaking into the other.
 
-To get a database, you call [DataStore.getDatabase](https://linqs-data.soe.ucsc.edu/psl-docs/docs/psl/develop-head/org/linqs/psl/database/DataStore.html) on a DataStore.
+To get a database, you call [DataStore.getDatabase](https://linqs-data.soe.ucsc.edu/psl-docs/docs/psl/develop-head/org/linqs/psl/database/DataStore.html) on a DataStore.  
 `getDatabase()` takes three arguments:
 1. The write partition (this partition will be marked as read/write).
 2. The predicates to be considered "closed".
