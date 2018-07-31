@@ -141,38 +141,40 @@ The predicates that appear in the body and head can be any combination of open a
 The [[Rule Specification | Rule Specification]] page contains the full syntax for PSL rules.
 
 ## Organizing your Data 
+
 In a `.data` file, you should first define your `predicates:` as shown in the above example.
-Use the `open` and `closed` keywords to characterize each predicate. 
+Use the `open` and `closed` keywords to characterize each predicate.
 
 A `closed` predicate is a predicate whose values are always observed.
 For example, the `knows` predicate from the simple example is closed because we fully observe the entire network of people that know one another.
-On the other hand, an `open` predicate is a predicate where some values may be observed, but some values are missing and thus, need to be inferred.  
+On the other hand, an `open` predicate is a predicate where some values may be observed, but some values are missing and thus, need to be inferred.
 
-As shown above, then create your `observations:`, `targets:` and `truth:` sections that list the names of `.txt` files that specify the observed values for predicates, values you want to infer for open predicates and observed ground truth values for open predicates. 
+As shown above, then create your `observations:`, `targets:` and `truth:` sections that list the names of files that specify the observed values for predicates, values you want to infer for open predicates, and observed ground truth values for open predicates.
 
 For all predicates, all possible substitutions should be specified either in the target files or in the observation files.
 The observations files should contain the known values for all closed predicates and can contain some of the known values for the open predicates.
 The target files tell PSL which substitutions of the open predicates it needs to infer.
-Target files cannot be specified for closed predicates as they are fully observed. 
+Target files cannot be specified for closed predicates as they are fully observed.
 
 The truth files provide training labels in order learn the weights of the rules directly from data.
 This is similar to learning the weights of coefficients in a logistic regression model from training data.
-Weight learning is described below in greater detail.
 
 ## Running Inference
 
 Run inference with the general command:
-
-`java -jar psl-cli-CANARY.jar -infer -model [name of model file].psl -data [name of data file].data`
+```sh
+java -jar psl-cli.jar --infer --model [name of model file].psl --data [name of data file].data
+```
 
 When we run inference, the inferred values are outputted to the screen.
 If you want to write the outputs to a file and use the inferred values in various ways downstream, you can use:
+```sh
+java -jar psl-cli.jar --infer --model [name of model file].psl --data [name of data file].data --output [directory to write output files]
+```
 
-`java -jar psl-cli-CANARY.jar -infer -model [name of model file].psl -data [name of data file].data -output [directory to write output files]`
-
-Values for all predicates will be output as `.csv` files in the specified output directory.
+Values for all predicates will be output as tab-separated files in the specified output directory.
 
 With the inferred values, some downstream tasks that you can perform are:
-- if you have a gold standard set of labels, you can evaluate your model by computing standard metrics like accuracy, AUC, F1, etc.
-- you may want to use the predicted outputs of PSL as inputs for another model.
-- you may want to visualize the predicted values and use the outputs of PSL as inputs to a data visualization program.
+   - if you have a gold standard set of labels, you can evaluate your model by computing standard metrics like accuracy, AUC, F1, etc.
+   - you may want to use the predicted outputs of PSL as inputs for another model.
+   - you may want to visualize the predicted values and use the outputs of PSL as inputs to a data visualization program.
