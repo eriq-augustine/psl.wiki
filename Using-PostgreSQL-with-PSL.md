@@ -10,7 +10,7 @@ H2 is the default database backend for PSL.
 H2 is an embedded database and therefore requires no additional installation or configuration, the entire engine ships with the PSL jar.
 Databases are created as flat files (or fully in-memory).
 This makes H2 more lightweight and easy to configure.
-It is ideal for publishing experiments for papers that other may want to reproduce with ease.
+It is ideal for publishing experiments for papers that others may want to reproduce with ease.
 H2 will also hold information and data in memory (the same memory space that your PSL program is in).
 This makes certain operations fast:
  - Initiating a database operation (including a query).
