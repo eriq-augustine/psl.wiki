@@ -36,7 +36,7 @@ When grounded over a base of ground atoms, a PSL program induces a HL-MRF condit
 See [[Rule Specification | Rule Specification]].
 
 ## Data Management
-_See [[this page | Data Storage in PSL]] for more details.
+*See [[this page | Data Storage in PSL]] for more details.*
 
 **Data Store:**
 An entire data repository, such as a relational database management system (RDBMS).
