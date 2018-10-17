@@ -221,7 +221,7 @@ Bob     Charlie 0.33
 
 Now we will add this rule that acts as our prior:
 ```
-1.0: FriendsPrior(A, b) -> Friends(A, B) ^2
+1.0: FriendsPrior(A, B) -> Friends(A, B) ^2
 ```
 
 ## Special Operators
