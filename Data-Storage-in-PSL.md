@@ -12,7 +12,7 @@ All data is stored in tables organized by predicate (one predicate to a table).
 Databases are created using their constructor.
 
 In this diagram, you can see how the data resides in the DataStore:  
-![DataStore](https://linqs-data.soe.ucsc.edu/public/images/PSL%20Data%20Storage%20-%20DataStore.png)
+![DataStore](images/PSL_Data_Storage_DataStore.png)
 
 ## Database
 The [Database](../blob/master/psl-core/src/main/java/org/linqs/psl/database/Database.java) is like a view onto a DataStore where subsets of the data are assigned to be read/write, read-only, or inaccessible.
@@ -25,10 +25,10 @@ To get a database, you call [DataStore.getDatabase](https://linqs-data.soe.ucsc.
 3. Any number of read partition (these partitions will all be marked as read-only).
 
 In this diagram, you can see what a Database set up for inference looks like:  
-![Database - Inference](https://linqs-data.soe.ucsc.edu/public/images/PSL%20Data%20Storage%20-%20RV%20Database.png)
+![Database - Inference](/images/PSL_Data_Storage_RV_Database.png)
 
 In this diagram, you can see what a Database set up as a truth for weight learning or evaluation looks like:  
-![Database - Truth](https://linqs-data.soe.ucsc.edu/public/images/PSL%20Data%20Storage%20-%20Truth%20Database.png)
+![Database - Truth](/images/PSL_Data_Storage_Truth_Database.png)
 
 ## Partition
 A [Partition](../blob/master/psl-core/src/main/java/org/linqs/psl/database/Partition.java) is the most fine-grained collection of data in PSL.
