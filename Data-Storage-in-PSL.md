@@ -25,10 +25,10 @@ To get a database, you call [DataStore.getDatabase](https://linqs-data.soe.ucsc.
 3. Any number of read partition (these partitions will all be marked as read-only).
 
 In this diagram, you can see what a Database set up for inference looks like:  
-![Database - Inference](/images/PSL_Data_Storage_RV_Database.png)
+![Database - Inference](images/PSL_Data_Storage_RV_Database.png)
 
 In this diagram, you can see what a Database set up as a truth for weight learning or evaluation looks like:  
-![Database - Truth](/images/PSL_Data_Storage_Truth_Database.png)
+![Database - Truth](images/PSL_Data_Storage_Truth_Database.png)
 
 ## Partition
 A [Partition](../blob/master/psl-core/src/main/java/org/linqs/psl/database/Partition.java) is the most fine-grained collection of data in PSL.
