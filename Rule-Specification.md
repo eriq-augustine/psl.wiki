@@ -109,11 +109,11 @@ Special coefficients (called **Coefficient Operators**) may be used:
 A cardinality coefficient may only be used on a summation variable.
 It becomes the count of the number of terms substituted for a summation variable.
 
-`@Min[A, B]` - Max  
+`@Max[A, B]` - Max  
 Returns the maximum of `A` and `B`.
 May be used with summation variables.
 
-`@Max[A, B]` - Min  
+`@Min[A, B]` - Min  
 Returns the minimum of `A` and `B`.
 May be used with summation variables.
 
